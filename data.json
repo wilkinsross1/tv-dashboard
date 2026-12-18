@@ -5,6 +5,27 @@
   "payTarget": "$400K",
   "payBase": "$60K",
   "payEarnedPct": 0,
+  "outreach": {
+    "updatedAt": "2026-12-18T10:32-06:00",
+    "today": { "total": 11, "manual": 0, "bot": 11 },
+    "week": { "total": 166, "manual": 2, "bot": 164, "start": "2026-12-14" },
+    "month": { "total": 615, "manual": 79, "bot": 536, "start": "2026-12-01" },
+    "note": "Email only · calls/SMS unlinked"
+  },
+  "pipeline": {
+    "updatedAt": "2026-12-18",
+    "activeSummary": "16 active · $1.19M priced",
+    "meetings": { "total": 70, "top100": 20 },
+    "stages": [
+      { "label": "Lead", "count": 6, "volume": null, "display": "6 · TBD" },
+      { "label": "Term sheet", "count": 4, "volume": 216750, "display": "4 · $217K+" },
+      { "label": "Submitted", "count": 3, "volume": 307500, "display": "3 · $308K" },
+      { "label": "Underwriting", "count": 3, "volume": 668500, "display": "3 · $669K+" },
+      { "label": "Clear to close", "count": 0, "volume": 0, "display": "0" },
+      { "label": "Funded", "count": 6, "volume": 4812513, "display": "6 · $4.81M" },
+      { "label": "Fell out", "count": 4, "volume": 1139645, "display": "4 · $1.14M" }
+    ]
+  },
   "countdowns": [
     { "label": "Rodeo Round Up · Feb 25–27", "date": "2027-02-25" },
     { "label": "PTO carryover cap · Dec 31", "date": "2026-12-31" }

@@ -49,6 +49,25 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden;cursor:none}
 .sched .what{flex:1;min-width:0}
 .sched-card{flex:1;gap:12px}
 .empty{color:#9AA0AA;font-size:26px}
+.work-col{gap:12px}
+.work-col .sched-card{padding:20px 24px;gap:8px}
+.work-col .sched{gap:6px}
+.work-col .sched .row{font-size:24px;line-height:1.2}
+.call-card{flex:none;gap:8px;padding:16px 24px}
+.out-card{flex:none;gap:4px;padding:14px 24px}
+.out-note{font-size:16px;line-height:1.3}
+.out-hero{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0}
+.out-total{font-size:48px;line-height:.9}
+.out-split{font-size:22px;line-height:1.25;text-align:right}
+.out-split .man{color:#F0B35A;font-weight:650}
+.out-split .bot{color:#7EB6FF;font-weight:650}
+.out-row{font-size:24px;gap:10px;min-width:0}
+.out-row b{font-weight:700}
+.out-meta{font-weight:500}
+.pipe-card{gap:10px}
+.pipe-foot{font-size:20px;line-height:1.35}
+.pipe-row span:first-child{min-width:0}
+.pipe-row span:last-child{flex:none;margin-left:12px;white-space:nowrap;font-weight:600}
 /* Phone layout is class-driven so a 960×540 landscape TV never matches a width-only media query.
    Activate only from wantMobile(): narrow/portrait, ?view=mobile. ?view=tv forces the stage. */
 html.mobile,html.mobile body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;cursor:auto;background:#0F1115;-webkit-text-size-adjust:100%}
@@ -80,6 +99,13 @@ html.mobile .sched .row{font-size:16px;line-height:1.35}
 html.mobile .sched .row .t{width:auto;min-width:6.6em;font-size:15px}
 html.mobile .sched .what{overflow-wrap:anywhere}
 html.mobile .empty{font-size:15px}
+html.mobile .call-card,html.mobile .out-card{padding:18px}
+html.mobile .out-note{font-size:13px}
+html.mobile .out-total{font-size:40px}
+html.mobile .out-split{font-size:14px}
+html.mobile .out-row{font-size:15px}
+html.mobile .pipe-card{gap:8px}
+html.mobile .pipe-foot{font-size:13px;line-height:1.35}
 html.mobile .between{font-size:16px;gap:10px;min-width:0}
 html.mobile .between > span:first-child{min-width:0;overflow-wrap:break-word}
 html.mobile .between > span:last-child{flex:none}
@@ -241,6 +267,27 @@ const CFG = {
     { name: 'Prime Video', package: 'com.amazon.amazonvideo.livingroom', url: 'https://www.primevideo.com' },
     { name: 'IPTV', package: 'ar.tvplayer.tv', url: '' }
   ],
+  outreach: {
+    updatedAt: '2026-12-18T10:32-06:00',
+    today: { total: 11, manual: 0, bot: 11 },
+    week: { total: 166, manual: 2, bot: 164, start: '2026-12-14' },
+    month: { total: 615, manual: 79, bot: 536, start: '2026-12-01' },
+    note: 'Email only · calls/SMS unlinked'
+  },
+  pipeline: {
+    updatedAt: '2026-12-18',
+    activeSummary: '16 active · $1.19M priced',
+    meetings: { total: 70, top100: 20 },
+    stages: [
+      { label: 'Lead', count: 6, volume: null, display: '6 · TBD' },
+      { label: 'Term sheet', count: 4, volume: 216750, display: '4 · $217K+' },
+      { label: 'Submitted', count: 3, volume: 307500, display: '3 · $308K' },
+      { label: 'Underwriting', count: 3, volume: 668500, display: '3 · $669K+' },
+      { label: 'Clear to close', count: 0, volume: 0, display: '0' },
+      { label: 'Funded', count: 6, volume: 4812513, display: '6 · $4.81M' },
+      { label: 'Fell out', count: 4, volume: 1139645, display: '4 · $1.14M' }
+    ]
+  },
   morningStart: 5, workStart: 8, eveningStart: 18
 };
 /* -------------------- */
@@ -286,6 +333,55 @@ function applyData(data){
       };
     });
   }
+  if (data.outreach && typeof data.outreach === 'object') CFG.outreach = readOutreach(data.outreach);
+  if (data.pipeline && typeof data.pipeline === 'object') CFG.pipeline = readPipeline(data.pipeline);
+}
+function countText(n){
+  const x = Number(n);
+  return Number.isFinite(x) ? String(Math.round(x)) : '0';
+}
+function readBucket(o, fallback){
+  const f = fallback || { total: 0, manual: 0, bot: 0 };
+  if (!o || typeof o !== 'object') return Object.assign({}, f);
+  const out = {
+    total: num(o.total, f.total),
+    manual: num(o.manual, f.manual),
+    bot: num(o.bot, f.bot)
+  };
+  if (typeof o.start === 'string') out.start = o.start;
+  else if (f.start) out.start = f.start;
+  return out;
+}
+function readOutreach(o){
+  const base = CFG.outreach;
+  return {
+    updatedAt: typeof o.updatedAt === 'string' ? o.updatedAt : base.updatedAt,
+    today: readBucket(o.today, base.today),
+    week: readBucket(o.week, base.week),
+    month: readBucket(o.month, base.month),
+    note: typeof o.note === 'string' ? o.note : base.note
+  };
+}
+function readPipeline(p){
+  const base = CFG.pipeline;
+  const stages = Array.isArray(p.stages) ? p.stages.filter(function(s){ return s && typeof s === 'object' && s.label; }).map(function(s){
+    return {
+      label: String(s.label),
+      count: s.count == null ? null : num(s.count, 0),
+      volume: s.volume == null ? null : num(s.volume, 0),
+      display: typeof s.display === 'string' && s.display ? s.display : null
+    };
+  }) : base.stages;
+  const meetings = (p.meetings && typeof p.meetings === 'object') ? {
+    total: num(p.meetings.total, base.meetings.total),
+    top100: num(p.meetings.top100, base.meetings.top100)
+  } : base.meetings;
+  return {
+    updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : base.updatedAt,
+    activeSummary: typeof p.activeSummary === 'string' ? p.activeSummary : base.activeSummary,
+    meetings: meetings,
+    stages: stages && stages.length ? stages : base.stages
+  };
 }
 async function loadData(){
   try {
@@ -418,10 +514,44 @@ function scheduleCard(title, ymd){
 }
 const PIPE = ['Lead','Term sheet','Submitted','Underwriting','Clear to close','Funded','Fell out'];
 function pipeColor(i){ return i===5 ? '#6FCF97' : i===6 ? '#EB8A7A' : '#9AA0AA'; }
+function pipelineStages(){
+  const stages = CFG.pipeline && Array.isArray(CFG.pipeline.stages) ? CFG.pipeline.stages : null;
+  if (stages && stages.length) return stages;
+  return PIPE.map(function(label){ return { label: label, display: null }; });
+}
+function stageDisplay(s){
+  return s && typeof s.display === 'string' && s.display ? s.display : '–';
+}
+function pipelineFoot(){
+  const p = CFG.pipeline || {};
+  const bits = [];
+  if (p.activeSummary) bits.push(p.activeSummary);
+  if (p.meetings && (p.meetings.total != null || p.meetings.top100 != null)) {
+    bits.push(countText(p.meetings.total) + ' meetings (' + countText(p.meetings.top100) + ' Top 100)');
+  }
+  return bits.join(' · ');
+}
 function pipelineCard(size){
-  return '<div class="card"' + (size ? '' : ' style="flex:1"') + '><div class="lbl">LendingOne pipeline</div>' +
-    PIPE.map((s,i) => '<div class="between" style="font-size:' + (size || 30) + 'px"><span>' + s + '</span><span style="color:' + pipeColor(i) + '">–</span></div>').join('') +
-    '</div>';
+  const fs = size || 26;
+  const foot = pipelineFoot();
+  const rows = pipelineStages().map(function(s, i){
+    return '<div class="between pipe-row" style="font-size:' + fs + 'px"><span>' + esc(s.label) + '</span><span style="color:' + pipeColor(i) + '">' + esc(stageDisplay(s)) + '</span></div>';
+  }).join('');
+  const footHtml = foot ? '<div class="dim pipe-foot">' + esc(foot) + '</div>' : '';
+  return '<div class="card pipe-card"' + (size ? '' : ' style="flex:1"') + '><div class="lbl">LendingOne pipeline</div>' + footHtml + rows + '</div>';
+}
+function outreachCard(){
+  const o = CFG.outreach || {};
+  const today = o.today || { total: 0, manual: 0, bot: 0 };
+  const week = o.week || today;
+  const month = o.month || today;
+  const note = o.note ? '<div class="dim out-note">' + esc(o.note) + '</div>' : '';
+  const row = function(label, b){
+    return '<div class="between out-row"><span>' + label + '</span><span><b>' + countText(b.total) + '</b> <span class="dim out-meta">' + countText(b.manual) + ' manual · ' + countText(b.bot) + ' bot</span></span></div>';
+  };
+  return '<div class="card out-card"><div class="lbl">Total outreach</div>' + note +
+    '<div class="out-hero"><span class="sg out-total">' + countText(today.total) + '</span><div class="out-split"><span class="man">Manual ' + countText(today.manual) + '</span> · <span class="bot">Bot ' + countText(today.bot) + '</span></div></div>' +
+    row('This week', week) + row('Month', month) + '</div>';
 }
 
 function lofiTextBtn(){
@@ -474,7 +604,7 @@ function renderMobile(n, m){
   let body = '';
   if (m === 'work') {
     body = mobileHead('Houston · Work mode', n.date, n.time) +
-      '<div class="stack">' + scheduleCard('Today', n.ymd) + mobileCallCounter() + pipelineCard(16) + mobilePay() +
+      '<div class="stack">' + scheduleCard('Today', n.ymd) + mobileCallCounter() + outreachCard() + pipelineCard(16) + mobilePay() +
       '<div class="card"><div class="lbl">Weather</div><div class="sg wx-main">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wxSub()) + '</div></div>' +
       mobileWeight() + mobileCountdowns(n) + '</div>';
   } else if (m === 'morning') {
@@ -497,12 +627,13 @@ function renderTv(n, m){
   if (m === 'work') {
     const deg = Math.min(360, CFG.callsDone / CFG.callsGoal * 360);
     h = header('Houston · Work mode', n.date, n.time) +
-    '<div class="board" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">' +
-      '<div class="col">' + scheduleCard('Today', n.ymd) +
-        '<div class="card" style="flex:1"><div class="lbl">Call counter</div><div style="display:flex;align-items:center;gap:32px">' +
-        '<div style="width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg);display:flex;align-items:center;justify-content:center"><div class="sg" style="width:140px;height:140px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:64px">' + CFG.callsDone + '</div></div>' +
-        '<div style="font-size:28px">of ' + CFG.callsGoal + ' in today\'s batch</div></div></div></div>' +
-      '<div class="col">' + pipelineCard(0) +
+    '<div class="board" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">' +
+      '<div class="col work-col">' + scheduleCard('Today', n.ymd) +
+        '<div class="card call-card"><div class="lbl">Call counter</div><div style="display:flex;align-items:center;gap:22px">' +
+        '<div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg);display:flex;align-items:center;justify-content:center;flex:none"><div class="sg" style="width:92px;height:92px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:44px">' + CFG.callsDone + '</div></div>' +
+        '<div style="font-size:26px">of ' + CFG.callsGoal + ' in today\'s batch</div></div></div>' +
+        outreachCard() + '</div>' +
+      '<div class="col work-col">' + pipelineCard(0) +
         '<div class="card" style="gap:16px"><div class="lbl">12-month pay target</div><div class="between"><span class="sg" style="font-size:56px">' + esc(CFG.payTarget) + '</span><span style="font-size:28px" class="dim">base ' + esc(CFG.payBase) + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div></div>' +
       '<div class="col"><div class="card"><div class="lbl">Weather</div><div class="sg" style="font-size:48px">' + wxMain() + '</div><div style="font-size:26px" class="dim">' + wxSub() + '</div></div>' +
         weightCard() + countdownsCard(n) + '</div>' +
