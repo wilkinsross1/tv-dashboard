@@ -1,0 +1,30 @@
+{
+  "weight": { "start": 303.3, "current": 303.3, "goal": 222.0 },
+  "callsDone": 0,
+  "callsGoal": 20,
+  "payTarget": "$400K",
+  "payBase": "$60K",
+  "payEarnedPct": 0,
+  "countdowns": [
+    { "label": "FAMU Be Out Day · Feb 25–27", "date": "2027-02-25" },
+    { "label": "PTO carryover cap · Dec 31", "date": "2026-12-31" }
+  ],
+  "schedule": {
+    "2026-12-18": [
+      { "time": "6:00–7:00", "title": "Gym — Strength" },
+      { "time": "7:15–7:30", "title": "Day setup" },
+      { "time": "8:00–9:00", "title": "Friday calls (~20 dials)" },
+      { "time": "2:00–3:30", "title": "Tier B Outreach + Tier A Retries" },
+      { "time": "3:30–4:15", "title": "Scoreboard + admin" }
+    ],
+    "2026-12-19": [
+      { "time": "7:00–10:00", "title": "Long Ride" },
+      { "time": "11:00–1:00", "title": "Realtor: showings & property checks" }
+    ],
+    "2026-12-20": [
+      { "time": "7:30–9:00", "title": "Church" },
+      { "time": "4:00–5:00", "title": "Weekly Review & Plan" },
+      { "time": "5:00–5:30", "title": "Approve next week's posts & DMs" }
+    ]
+  }
+}

@@ -21,12 +21,70 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden;cursor:none}
 .col{display:flex;flex-direction:column;gap:28px}
 .bar{height:16px;border-radius:8px;background:#2A2F3A}
 .bar>div{height:16px;border-radius:8px;background:var(--acc)}
+.sched{display:flex;flex-direction:column;gap:8px}
+.sched .row{font-size:26px;line-height:1.25;align-items:baseline}
+.sched .row .t{width:172px;font-size:24px}
+.sched .what{flex:1;min-width:0}
+.sched-card{flex:1;gap:12px}
+.empty{color:#9AA0AA;font-size:26px}
+/* Phone layout is class-driven so a 960×540 landscape TV never matches a width-only media query.
+   Activate only from wantMobile(): narrow/portrait, ?view=mobile. ?view=tv forces the stage. */
+html.mobile,html.mobile body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;cursor:auto;background:#0F1115;-webkit-text-size-adjust:100%}
+html.mobile #stage{position:relative;left:0;top:0;transform:none;width:100%;max-width:100%;height:auto;min-height:100%;gap:14px;padding:18px 16px 36px;box-sizing:border-box}
+html.mobile #stage.evening{padding:18px 16px 36px;background:#0A0B0E}
+html.mobile #stage,html.mobile #stage *{box-sizing:border-box}
+html.mobile .pills{display:flex;gap:8px;position:sticky;top:0;z-index:2;padding:2px 0 10px;background:inherit}
+html.mobile .pill{appearance:none;-webkit-appearance:none;border:1px solid #2A2F3A;background:transparent;color:#9AA0AA;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;padding:7px 12px;border-radius:999px;cursor:pointer;line-height:1}
+html.mobile .pill.on{color:var(--acc);background:#181B22;border-color:#3a3328}
+html.mobile #stage.evening .pill.on{background:#12141A}
+html.mobile .mhead{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.mobile .mhead h1{margin:0;font-size:28px;line-height:1.15}
+html.mobile .mtime{font-size:34px;line-height:1;color:var(--acc)}
+html.mobile .lbl{font-size:12px;letter-spacing:1.6px}
+html.mobile .stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+html.mobile .card{padding:18px;gap:12px;min-width:0}
+html.mobile .sched-card{flex:none}
+html.mobile .row{font-size:16px;gap:12px;min-width:0}
+html.mobile .sched{gap:10px}
+html.mobile .sched .row{font-size:16px;line-height:1.35}
+html.mobile .sched .row .t{width:auto;min-width:6.6em;font-size:15px}
+html.mobile .sched .what{overflow-wrap:anywhere}
+html.mobile .empty{font-size:15px}
+html.mobile .between{font-size:16px;gap:10px;min-width:0}
+html.mobile .between > span:first-child{min-width:0;overflow-wrap:break-word}
+html.mobile .between > span:last-child{flex:none}
+html.mobile .sub{font-size:15px}
+html.mobile .wx-main{font-size:40px;line-height:1.05}
+html.mobile .wx-morn{font-size:48px;line-height:1.05}
+html.mobile .countdown{font-size:48px;line-height:1.05;color:var(--acc)}
+html.mobile .eclock{font-size:76px;line-height:.95;color:var(--acc)}
+html.mobile .edate{font-size:20px;color:#B8B4AC}
+html.mobile .pay{font-size:40px;line-height:1}
+html.mobile .callrow{display:flex;align-items:center;gap:16px;min-width:0}
+html.mobile .ring{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+html.mobile .ringin{width:72px;height:72px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:28px}
+html.mobile #stage.evening .ringin{background:#12141A}
+html.mobile .ehero{display:flex;flex-direction:column;gap:6px;padding:4px 2px 0}
 </style>
+<script>
+/* Portrait phones only. A 960×540 landscape TV (Fully Kiosk) must stay on the scaled stage. */
+function wantMobile(){
+  var v = new URLSearchParams(location.search).get('view');
+  if (v === 'mobile') return true;
+  if (v === 'tv') return false;
+  var w = window.innerWidth || 0;
+  var h = window.innerHeight || 0;
+  if (w > 0 && w <= 600) return true;
+  if (w > 0 && h > w && w <= 768) return true;
+  return false;
+}
+if (wantMobile()) document.documentElement.classList.add('mobile');
+</script>
 </head>
 <body>
 <div id="stage"></div>
 <script>
-/* ---- EDIT THESE ---- */
+/* Defaults if data.json cannot be loaded. Editable values live in data.json. */
 const CFG = {
   tz: 'America/Chicago',
   lat: 29.76, lon: -95.37,                 // Houston
@@ -37,6 +95,24 @@ const CFG = {
     { label: 'FAMU Be Out Day · Feb 25–27', date: '2027-02-25' },
     { label: 'PTO carryover cap · Dec 31',   date: '2026-12-31' }
   ],
+  schedule: {
+    '2026-12-18': [
+      { time: '6:00–7:00', title: 'Gym — Strength' },
+      { time: '7:15–7:30', title: 'Day setup' },
+      { time: '8:00–9:00', title: 'Friday calls (~20 dials)' },
+      { time: '2:00–3:30', title: 'Tier B Outreach + Tier A Retries' },
+      { time: '3:30–4:15', title: 'Scoreboard + admin' }
+    ],
+    '2026-12-19': [
+      { time: '7:00–10:00', title: 'Long Ride' },
+      { time: '11:00–1:00', title: 'Realtor: showings & property checks' }
+    ],
+    '2026-12-20': [
+      { time: '7:30–9:00', title: 'Church' },
+      { time: '4:00–5:00', title: 'Weekly Review & Plan' },
+      { time: '5:00–5:30', title: "Approve next week's posts & DMs" }
+    ]
+  },
   morningStart: 5, workStart: 8, eveningStart: 18
 };
 /* -------------------- */
@@ -44,7 +120,45 @@ const CFG = {
 const stage = document.getElementById('stage');
 const qs = new URLSearchParams(location.search);
 let wx = null;
+let mobile = document.documentElement.classList.contains('mobile');
 
+function num(v, fallback){
+  const n = typeof v === 'number' ? v : parseFloat(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+function applyData(data){
+  if (!data || typeof data !== 'object') return;
+  if (data.weight && typeof data.weight === 'object') {
+    CFG.weight = {
+      start: num(data.weight.start, CFG.weight.start),
+      current: num(data.weight.current, CFG.weight.current),
+      goal: num(data.weight.goal, CFG.weight.goal)
+    };
+  }
+  if (data.callsDone != null) CFG.callsDone = num(data.callsDone, CFG.callsDone);
+  if (data.callsGoal != null) CFG.callsGoal = num(data.callsGoal, CFG.callsGoal);
+  if (typeof data.payTarget === 'string') CFG.payTarget = data.payTarget;
+  if (typeof data.payBase === 'string') CFG.payBase = data.payBase;
+  if (data.payEarnedPct != null) CFG.payEarnedPct = num(data.payEarnedPct, CFG.payEarnedPct);
+  if (Array.isArray(data.countdowns)) CFG.countdowns = data.countdowns;
+  if (data.schedule && typeof data.schedule === 'object' && !Array.isArray(data.schedule)) CFG.schedule = data.schedule;
+}
+async function loadData(){
+  try {
+    const u = new URL('data.json', location.href);
+    u.searchParams.set('t', String(Date.now()));
+    const res = await fetch(u.toString(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(String(res.status));
+    applyData(await res.json());
+    render();
+  } catch (e) { /* keep embedded defaults */ }
+}
+
+function resetStageBox(){
+  stage.style.transform = 'none';
+  stage.style.left = '0px';
+  stage.style.top = '0px';
+}
 function fit(){
   const de = document.documentElement;
   const cands = [innerWidth, de.clientWidth, screen.width].filter(x => x > 0);
@@ -62,7 +176,14 @@ function fit(){
     d.textContent = 'inner ' + innerWidth + 'x' + innerHeight + '  client ' + de.clientWidth + 'x' + de.clientHeight + '  screen ' + screen.width + 'x' + screen.height + '  dpr ' + devicePixelRatio + '  scale ' + s.toFixed(3);
   }
 }
-addEventListener('resize', fit); fit();
+function layout(){
+  mobile = wantMobile();
+  document.documentElement.classList.toggle('mobile', mobile);
+  if (mobile) resetStageBox();
+  else fit();
+}
+addEventListener('resize', function(){ layout(); render(); });
+layout();
 
 function nowParts(){
   const d = new Date();
@@ -76,6 +197,14 @@ function nowParts(){
     ymd: f({ year:'numeric', month:'2-digit', day:'2-digit' }).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2')
   };
 }
+function addDaysYmd(ymd, days){
+  const p = String(ymd).split('-').map(Number);
+  const dt = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(dt.getUTCDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
 function daysUntil(ymd, target){
   return Math.round((Date.parse(target + 'T00:00:00Z') - Date.parse(ymd + 'T00:00:00Z')) / 86400000);
 }
@@ -85,6 +214,11 @@ function mode(h){
   if (h >= CFG.morningStart && h < CFG.workStart) return 'morning';
   if (h >= CFG.workStart && h < CFG.eveningStart) return 'work';
   return 'evening';
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
 }
 const wxCodes = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 function wxMain(){ return wx ? Math.round(wx.temp) + '° · ' + (wxCodes[wx.code] || '—') : '—'; }
@@ -107,7 +241,7 @@ function countdownsCard(n){
   return '<div class="card" style="gap:10px"><div class="lbl">Countdowns</div>' +
     CFG.countdowns.map(c => {
       const d = daysUntil(n.ymd, c.date);
-      return '<div class="between" style="font-size:26px"><span>' + c.label + '</span><span style="color:var(--acc);font-weight:700">' +
+      return '<div class="between" style="font-size:26px"><span>' + esc(c.label) + '</span><span style="color:var(--acc);font-weight:700">' +
         (d < 0 ? 'done' : d + (d === 1 ? ' day' : ' days')) + '</span></div>';
     }).join('') + '</div>';
 }
@@ -120,29 +254,102 @@ function weightCard(){
     '<div class="bar"><div style="width:' + pct.toFixed(1) + '%"></div></div>' +
     '<div class="between" style="font-size:26px"><span class="dim">Latest ' + w.current.toFixed(1) + ' lb</span><span class="dim">' + left + ' lb to go</span></div></div>';
 }
-function todayCard(title){
-  return '<div class="card" style="flex:1"><div class="lbl">' + title + '</div>' +
-    '<div class="row"><span class="t">8:00–10:00</span><span>Call block</span></div>' +
-    '<div class="row"><span class="t">10:30</span><span>Field day: drop-ins</span></div>' +
-    '<div class="row dim" style="font-size:26px">Live calendar connects later</div></div>';
+function scheduleEntries(ymd){
+  const list = CFG.schedule && CFG.schedule[ymd];
+  return Array.isArray(list) ? list : [];
+}
+function scheduleCard(title, ymd){
+  const items = scheduleEntries(ymd);
+  const body = items.length
+    ? '<div class="sched">' + items.map(ev =>
+        '<div class="row"><span class="t">' + esc(ev && ev.time) + '</span><span class="what">' + esc(ev && ev.title) + '</span></div>'
+      ).join('') + '</div>'
+    : '<div class="empty">No events scheduled</div>';
+  return '<div class="card sched-card"><div class="lbl">' + esc(title) + '</div>' + body + '</div>';
+}
+const PIPE = ['Lead','Term sheet','Submitted','Underwriting','Clear to close','Funded','Fell out'];
+function pipeColor(i){ return i===5 ? '#6FCF97' : i===6 ? '#EB8A7A' : '#9AA0AA'; }
+function pipelineCard(size){
+  return '<div class="card"' + (size ? '' : ' style="flex:1"') + '><div class="lbl">LendingOne pipeline</div>' +
+    PIPE.map((s,i) => '<div class="between" style="font-size:' + (size || 30) + 'px"><span>' + s + '</span><span style="color:' + pipeColor(i) + '">–</span></div>').join('') +
+    '</div>';
 }
 
-function render(){
-  const n = nowParts(), m = mode(n.hour);
-  stage.className = m === 'evening' ? 'evening' : '';
-  stage.style.setProperty('--acc', m === 'evening' ? '#C9A26A' : '#F0B35A');
+function header(small, big, time){
+  return '<div class="between" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><div class="lbl">' + small + '</div>' +
+    '<h1 class="sg" style="margin:0;font-size:64px;line-height:1.05">' + big + '</h1></div>' +
+    '<div class="sg" style="font-size:96px;line-height:1;color:var(--acc)">' + time + '</div></div>';
+}
+function pills(m){
+  return '<div class="pills">' + ['morning','work','evening'].map(name =>
+    '<button type="button" class="pill' + (name === m ? ' on' : '') + '" data-mode="' + name + '" aria-pressed="' + (name === m ? 'true' : 'false') + '">' +
+    name.charAt(0).toUpperCase() + name.slice(1) + '</button>'
+  ).join('') + '</div>';
+}
+function mobileHead(small, big, time){
+  return '<div class="mhead"><div class="lbl">' + esc(small) + '</div><h1 class="sg">' + esc(big) + '</h1><div class="sg mtime">' + esc(time) + '</div></div>';
+}
+function mobileCountdowns(n){
+  return '<div class="card"><div class="lbl">Countdowns</div>' +
+    CFG.countdowns.map(c => {
+      const d = daysUntil(n.ymd, c.date);
+      return '<div class="between"><span>' + esc(c.label) + '</span><span style="color:var(--acc);font-weight:700">' +
+        (d < 0 ? 'done' : d + (d === 1 ? ' day' : ' days')) + '</span></div>';
+    }).join('') + '</div>';
+}
+function mobileWeight(){
+  const w = CFG.weight;
+  const pct = Math.max(0, Math.min(100, (w.start - w.current) / (w.start - w.goal) * 100));
+  const left = (w.current - w.goal).toFixed(1);
+  return '<div class="card"><div class="lbl">Weight goal</div>' +
+    '<div class="between"><span>' + w.start.toFixed(1) + ' lb start</span><span style="color:var(--acc);font-weight:600">' + w.goal.toFixed(1) + ' lb goal</span></div>' +
+    '<div class="bar"><div style="width:' + pct.toFixed(1) + '%"></div></div>' +
+    '<div class="between"><span class="dim">Latest ' + w.current.toFixed(1) + ' lb</span><span class="dim">' + left + ' lb to go</span></div></div>';
+}
+function mobileCallCounter(){
+  const deg = Math.min(360, CFG.callsGoal ? CFG.callsDone / CFG.callsGoal * 360 : 0);
+  return '<div class="card"><div class="lbl">Call counter</div><div class="callrow">' +
+    '<div class="ring" style="background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg)"><div class="ringin sg">' + esc(CFG.callsDone) + '</div></div>' +
+    '<div class="sub">of ' + esc(CFG.callsGoal) + ' in today\'s batch</div></div></div>';
+}
+function mobilePay(){
+  return '<div class="card"><div class="lbl">12-month pay target</div><div class="between"><span class="sg pay">' + esc(CFG.payTarget) + '</span><span class="dim sub">base ' + esc(CFG.payBase) + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div>';
+}
+function renderMobile(n, m){
+  document.documentElement.style.background = m === 'evening' ? '#0A0B0E' : '#0F1115';
+  let body = '';
+  if (m === 'work') {
+    body = mobileHead('Houston · Work mode', n.date, n.time) +
+      '<div class="stack">' + scheduleCard('Today', n.ymd) + mobileCallCounter() + pipelineCard(16) + mobilePay() +
+      '<div class="card"><div class="lbl">Weather</div><div class="sg wx-main">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wxSub()) + '</div></div>' +
+      mobileWeight() + mobileCountdowns(n) + '</div>';
+  } else if (m === 'morning') {
+    const mins = (CFG.workStart - n.hour) * 60 - n.minute;
+    body = mobileHead('Houston · Morning mode', 'Good morning, Ross', n.time) +
+      '<div class="stack"><div class="card"><div class="lbl">Weather · Houston</div><div class="sg wx-morn">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wxSub()) + '</div></div>' +
+      scheduleCard('Today', n.ymd) +
+      '<div class="card"><div class="lbl">Calls start in</div><div class="sg countdown">' + Math.floor(mins/60) + 'h ' + (mins%60) + 'm</div><div class="dim sub">8:00 AM · batch of ' + esc(CFG.callsGoal) + '</div></div>' +
+      mobileWeight() + mobileCountdowns(n) + '</div>';
+  } else {
+    body = '<div class="ehero"><div class="lbl">Houston · Evening mode</div><div class="sg eclock">' + esc(n.time.replace(/\s?[AP]M/, '')) + '</div><div class="edate">' + esc(n.date) + '</div></div>' +
+      '<div class="stack"><div class="card"><div class="lbl">Tonight</div><div class="sg wx-main">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wx ? 'Low ' + Math.round(wx.lo) + '° · Tomorrow high ' + Math.round(wx.hiT) + '°' : '') + '</div></div>' +
+      mobileWeight() + scheduleCard('Tomorrow', addDaysYmd(n.ymd, 1)) + mobileCountdowns(n) + '</div>';
+  }
+  stage.innerHTML = pills(m) + body;
+}
+function renderTv(n, m){
+  document.documentElement.style.background = '';
   let h = '';
   if (m === 'work') {
     const deg = Math.min(360, CFG.callsDone / CFG.callsGoal * 360);
     h = header('Houston · Work mode', n.date, n.time) +
     '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;flex:1">' +
-      '<div class="col">' + todayCard('Today') +
+      '<div class="col">' + scheduleCard('Today', n.ymd) +
         '<div class="card" style="flex:1"><div class="lbl">Call counter</div><div style="display:flex;align-items:center;gap:32px">' +
         '<div style="width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg);display:flex;align-items:center;justify-content:center"><div class="sg" style="width:140px;height:140px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:64px">' + CFG.callsDone + '</div></div>' +
         '<div style="font-size:28px">of ' + CFG.callsGoal + ' in today\'s batch</div></div></div></div>' +
-      '<div class="col"><div class="card" style="flex:1"><div class="lbl">LendingOne pipeline</div>' +
-        ['Lead','Term sheet','Submitted','Underwriting','Clear to close','Funded','Fell out'].map((s,i)=>'<div class="between" style="font-size:30px"><span>' + s + '</span><span style="color:' + (i===5?'#6FCF97':i===6?'#EB8A7A':'#9AA0AA') + '">–</span></div>').join('') + '</div>' +
-        '<div class="card" style="gap:16px"><div class="lbl">12-month pay target</div><div class="between"><span class="sg" style="font-size:56px">' + CFG.payTarget + '</span><span style="font-size:28px" class="dim">base ' + CFG.payBase + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div></div>' +
+      '<div class="col">' + pipelineCard(0) +
+        '<div class="card" style="gap:16px"><div class="lbl">12-month pay target</div><div class="between"><span class="sg" style="font-size:56px">' + esc(CFG.payTarget) + '</span><span style="font-size:28px" class="dim">base ' + esc(CFG.payBase) + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div></div>' +
       '<div class="col"><div class="card"><div class="lbl">Weather</div><div class="sg" style="font-size:48px">' + wxMain() + '</div><div style="font-size:26px" class="dim">' + wxSub() + '</div></div>' +
         weightCard() + countdownsCard(n) + '</div>' +
     '</div>';
@@ -150,7 +357,7 @@ function render(){
     const mins = (CFG.workStart - n.hour) * 60 - n.minute;
     h = header('Houston · Morning mode', 'Good morning, Ross', n.time) +
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;flex:1">' +
-      '<div class="col"><div class="card" style="gap:16px"><div class="lbl">Weather · Houston</div><div class="sg" style="font-size:72px">' + wxMain() + '</div><div style="font-size:28px" class="dim">' + wxSub() + '</div></div>' + todayCard('Today') + '</div>' +
+      '<div class="col"><div class="card" style="gap:16px"><div class="lbl">Weather · Houston</div><div class="sg" style="font-size:72px">' + wxMain() + '</div><div style="font-size:28px" class="dim">' + wxSub() + '</div></div>' + scheduleCard('Today', n.ymd) + '</div>' +
       '<div class="col"><div class="card" style="gap:12px"><div class="lbl">Calls start in</div><div class="sg" style="font-size:100px;line-height:1.1;color:var(--acc)">' + Math.floor(mins/60) + 'h ' + (mins%60) + 'm</div><div style="font-size:28px" class="dim">8:00 AM · batch of ' + CFG.callsGoal + '</div></div>' +
         weightCard() + countdownsCard(n) + '</div>' +
     '</div>';
@@ -160,19 +367,32 @@ function render(){
         '<div class="sg" style="font-size:180px;line-height:1;color:var(--acc)">' + n.time.replace(/\s?[AP]M/, '') + '</div><div style="font-size:44px;color:#B8B4AC">' + n.date + '</div></div>' +
         '<div class="card" style="gap:12px"><div class="lbl">Tonight</div><div class="sg" style="font-size:48px">' + wxMain() + '</div><div style="font-size:26px" class="dim">' + (wx ? 'Low ' + Math.round(wx.lo) + '° · Tomorrow high ' + Math.round(wx.hiT) + '°' : '') + '</div></div>' +
         weightCard() + '</div>' +
-      '<div class="col">' + todayCard('Tomorrow') + countdownsCard(n) + '</div>' +
+      '<div class="col">' + scheduleCard('Tomorrow', addDaysYmd(n.ymd, 1)) + countdownsCard(n) + '</div>' +
     '</div>';
   }
   stage.innerHTML = h;
 }
-function header(small, big, time){
-  return '<div class="between" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><div class="lbl">' + small + '</div>' +
-    '<h1 class="sg" style="margin:0;font-size:64px;line-height:1.05">' + big + '</h1></div>' +
-    '<div class="sg" style="font-size:96px;line-height:1;color:var(--acc)">' + time + '</div></div>';
+function render(){
+  const n = nowParts(), m = mode(n.hour);
+  stage.className = m === 'evening' ? 'evening' : '';
+  stage.style.setProperty('--acc', m === 'evening' ? '#C9A26A' : '#F0B35A');
+  if (mobile) renderMobile(n, m);
+  else renderTv(n, m);
 }
-render(); loadWx();
+document.addEventListener('click', function(e){
+  const btn = e.target && e.target.closest && e.target.closest('.pill');
+  if (!btn || !mobile) return;
+  const next = btn.getAttribute('data-mode');
+  if (next !== 'morning' && next !== 'work' && next !== 'evening') return;
+  qs.set('mode', next);
+  const query = qs.toString();
+  history.replaceState(null, '', query ? '?' + query : location.pathname);
+  render();
+});
+render(); loadWx(); loadData();
 setInterval(render, 15000);
 setInterval(loadWx, 30*60*1000);
+setInterval(loadData, 5*60*1000);
 </script>
 </body>
 </html>
