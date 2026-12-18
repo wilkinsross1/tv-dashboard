@@ -1,0 +1,63 @@
+{
+  "weight": { "start": 303.3, "current": 303.3, "goal": 222.0 },
+  "callsDone": 0,
+  "callsGoal": 20,
+  "payTarget": "$400K",
+  "payBase": "$60K",
+  "payEarnedPct": 0,
+  "outreach": {
+    "updatedAt": "2026-12-18 1:50 PM CT",
+    "today": { "total": 18, "manual": 0, "bot": 18 },
+    "week": { "total": 173, "manual": 2, "bot": 171, "start": "2026-12-14" },
+    "month": { "total": 622, "manual": 79, "bot": 543, "start": "2026-12-01" },
+    "note": "Email only · calls/SMS unlinked"
+  },
+  "pipeline": {
+    "updatedAt": "2026-12-18",
+    "activeSummary": "11 active · $976K priced · 70 meetings (20 Top 100)",
+    "meetings": { "total": 70, "top100": 20 },
+    "stages": [
+      { "label": "Lead", "count": 4, "volume": null, "display": "4 · TBD" },
+      { "label": "Term sheet", "count": 2, "volume": null, "display": "2 · TBD" },
+      { "label": "Submitted", "count": 3, "volume": 307500, "display": "3 · $308K" },
+      { "label": "Underwriting", "count": 2, "volume": null, "display": "2 · $669K" },
+      { "label": "Clear to close", "count": 0, "volume": 0, "display": "0" },
+      { "label": "Funded", "count": 6, "volume": 4812513, "display": "6 · $4.81M" },
+      { "label": "Fell out", "count": 9, "volume": null, "display": "9 · $1.36M+" }
+    ]
+  },
+  "countdowns": [
+    { "label": "Rodeo Round Up · Feb 25–27", "date": "2027-02-25" },
+    { "label": "PTO carryover cap · Dec 31", "date": "2026-12-31" }
+  ],
+  "priorities": [
+    "Call batch — 20 dials",
+    "Weight plan — stay the course",
+    "Pipeline follow-ups"
+  ],
+  "mediaApps": [
+    { "name": "YouTube", "package": "com.google.android.youtube.tv", "url": "https://www.youtube.com/tv" },
+    { "name": "Paramount+", "package": "com.cbs.ott", "url": "https://www.paramountplus.com" },
+    { "name": "Netflix", "package": "com.netflix.ninja", "url": "https://www.netflix.com" },
+    { "name": "Prime Video", "package": "com.amazon.amazonvideo.livingroom", "url": "https://www.primevideo.com" },
+    { "name": "IPTV", "package": "ar.tvplayer.tv", "url": "" }
+  ],
+  "schedule": {
+    "2026-12-18": [
+      { "time": "6:00–7:00", "title": "Gym — Strength" },
+      { "time": "7:15–7:30", "title": "Day setup" },
+      { "time": "8:00–9:00", "title": "Friday calls (~20 dials)" },
+      { "time": "2:00–3:30", "title": "Tier B Outreach + Tier A Retries" },
+      { "time": "3:30–4:15", "title": "Scoreboard + admin" }
+    ],
+    "2026-12-19": [
+      { "time": "7:00–10:00", "title": "Long Ride" },
+      { "time": "11:00–1:00", "title": "Realtor: showings & property checks" }
+    ],
+    "2026-12-20": [
+      { "time": "7:30–9:00", "title": "Church" },
+      { "time": "4:00–5:00", "title": "Weekly Review & Plan" },
+      { "time": "5:00–5:30", "title": "Approve next week's posts & DMs" }
+    ]
+  }
+}

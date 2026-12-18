@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Life dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230F1115'/%3E%3Crect x='3' y='10' width='2' height='4' fill='%23f59e0b'/%3E%3Crect x='7' y='6' width='2' height='8' fill='%23fb923c'/%3E%3Crect x='11' y='8' width='2' height='6' fill='%23f59e0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#0F1115;overflow:hidden;cursor:none}
 #stage{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0;box-sizing:border-box;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:28px;padding:40px 48px;background:#0F1115}
@@ -18,15 +19,214 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden;cursor:none}
 .between{display:flex;justify-content:space-between;align-items:baseline}
 .sg{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700}
 .dim{color:#9AA0AA}
-.col{display:flex;flex-direction:column;gap:28px}
+.col{display:flex;flex-direction:column;gap:28px;min-height:0}
+.board{flex:1;min-height:0;min-width:0}
+.lofi-text{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#9AA0AA;font-family:Inter,system-ui,sans-serif;font-size:22px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:2px 2px;cursor:pointer;line-height:1}
+.lofi-text:focus{outline:none;color:#f59e0b;border-radius:8px;box-shadow:0 0 0 2px #fff,0 0 0 5px #f59e0b}
+.dock-lofi .mark{background:#f59e0b}
+.dock-lofi .bars i{background:#1c140c}
+.dock{display:flex;justify-content:center;align-items:stretch;gap:16px;height:118px;flex:none;min-width:0;max-width:100%;margin-top:2px}
+.dock-tile{appearance:none;-webkit-appearance:none;flex:0 1 200px;width:200px;max-width:200px;border:0;border-radius:18px;background:#141820;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 8px 12px;cursor:pointer;transform-origin:center bottom;transition:transform .15s ease,box-shadow .15s ease;position:relative}
+.dock-tile .mark{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--tile,#334155);color:#fff;flex:none}
+.dock-tile .glyph{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.4px;line-height:1}
+.dock-tile .nm{font-size:22px;font-weight:600;letter-spacing:.2px;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock-tile:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 0 0 9px #f59e0b;z-index:1}
+.dock-lofi{background:#1c140c;color:#fbbf24}
+.dock-lofi .nm{color:#fbbf24}
+.bars{display:flex;align-items:flex-end;gap:3px;height:22px}
+.bars i{display:block;width:4px;background:#fbbf24;height:40%}
+.bars i:nth-child(2){height:100%}
+.bars i:nth-child(3){height:65%}
+.dock-lofi .bars i{animation:dockeq .9s steps(3,end) infinite}
+.dock-lofi .bars i:nth-child(2){animation-delay:.15s}
+.dock-lofi .bars i:nth-child(3){animation-delay:.3s}
+@keyframes dockeq{0%{transform:scaleY(.4)}50%{transform:scaleY(1)}100%{transform:scaleY(.55)}}
 .bar{height:16px;border-radius:8px;background:#2A2F3A}
 .bar>div{height:16px;border-radius:8px;background:var(--acc)}
+.sched{display:flex;flex-direction:column;gap:8px}
+.sched .row{font-size:26px;line-height:1.25;align-items:baseline}
+.sched .row .t{width:172px;font-size:24px}
+.sched .what{flex:1;min-width:0}
+.sched-card{flex:1;gap:12px}
+.empty{color:#9AA0AA;font-size:26px}
+.work-col{gap:12px}
+.work-col .sched-card{padding:20px 24px;gap:8px}
+.work-col .sched{gap:6px}
+.work-col .sched .row{font-size:24px;line-height:1.2}
+.call-card{flex:none;gap:8px;padding:16px 24px}
+.out-card{flex:none;gap:4px;padding:14px 24px}
+.out-note{font-size:16px;line-height:1.3}
+.out-hero{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0}
+.out-total{font-size:48px;line-height:.9}
+.out-split{font-size:22px;line-height:1.25;text-align:right}
+.out-split .man{color:#F0B35A;font-weight:650}
+.out-split .bot{color:#7EB6FF;font-weight:650}
+.out-row{font-size:24px;gap:10px;min-width:0}
+.out-row b{font-weight:700}
+.out-meta{font-weight:500}
+.pipe-card{gap:10px}
+.pipe-foot{font-size:20px;line-height:1.35}
+.pipe-row span:first-child{min-width:0}
+.pipe-row span:last-child{flex:none;margin-left:12px;white-space:nowrap;font-weight:600}
+/* Phone layout is class-driven so a 960×540 landscape TV never matches a width-only media query.
+   Activate only from wantMobile(): narrow/portrait, ?view=mobile. ?view=tv forces the stage. */
+html.mobile,html.mobile body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;cursor:auto;background:#0F1115;-webkit-text-size-adjust:100%}
+html.mobile #stage{position:relative;left:0;top:0;transform:none;width:100%;max-width:100%;height:auto;min-height:100%;gap:14px;padding:18px 16px 36px;box-sizing:border-box}
+html.mobile #stage.evening{padding:18px 16px 36px;background:#0A0B0E}
+html.mobile #stage,html.mobile #stage *{box-sizing:border-box}
+html.mobile .pills{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:2;padding:2px 0 10px;background:inherit}
+html.mobile .pill.lofi{color:#f59e0b;border-color:#6a4a28}
+html.mobile .dock{height:auto;justify-content:flex-start;gap:8px;overflow-x:auto;overflow-y:hidden;padding:6px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.mobile .dock::-webkit-scrollbar{display:none}
+html.mobile .dock-tile{flex:0 0 108px;width:108px;max-width:108px;height:88px;scroll-snap-align:start;border-radius:14px;gap:6px;padding:8px 6px}
+html.mobile .dock-tile .mark{width:36px;height:36px;border-radius:10px}
+html.mobile .dock-tile .glyph{font-size:16px}
+html.mobile .dock-tile .nm{font-size:12px}
+html.mobile .lofi-text{display:none}
+html.mobile .pill{appearance:none;-webkit-appearance:none;border:1px solid #2A2F3A;background:transparent;color:#9AA0AA;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;padding:7px 12px;border-radius:999px;cursor:pointer;line-height:1}
+html.mobile .pill.on{color:var(--acc);background:#181B22;border-color:#3a3328}
+html.mobile #stage.evening .pill.on{background:#12141A}
+html.mobile .mhead{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.mobile .mhead h1{margin:0;font-size:28px;line-height:1.15}
+html.mobile .mtime{font-size:34px;line-height:1;color:var(--acc)}
+html.mobile .lbl{font-size:12px;letter-spacing:1.6px}
+html.mobile .stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+html.mobile .card{padding:18px;gap:12px;min-width:0}
+html.mobile .sched-card{flex:none}
+html.mobile .row{font-size:16px;gap:12px;min-width:0}
+html.mobile .sched{gap:10px}
+html.mobile .sched .row{font-size:16px;line-height:1.35}
+html.mobile .sched .row .t{width:auto;min-width:6.6em;font-size:15px}
+html.mobile .sched .what{overflow-wrap:anywhere}
+html.mobile .empty{font-size:15px}
+html.mobile .call-card,html.mobile .out-card{padding:18px}
+html.mobile .out-note{font-size:13px}
+html.mobile .out-total{font-size:40px}
+html.mobile .out-split{font-size:14px}
+html.mobile .out-row{font-size:15px}
+html.mobile .pipe-card{gap:8px}
+html.mobile .pipe-foot{font-size:13px;line-height:1.35}
+html.mobile .between{font-size:16px;gap:10px;min-width:0}
+html.mobile .between > span:first-child{min-width:0;overflow-wrap:break-word}
+html.mobile .between > span:last-child{flex:none}
+html.mobile .sub{font-size:15px}
+html.mobile .wx-main{font-size:40px;line-height:1.05}
+html.mobile .wx-morn{font-size:48px;line-height:1.05}
+html.mobile .countdown{font-size:48px;line-height:1.05;color:var(--acc)}
+html.mobile .eclock{font-size:76px;line-height:.95;color:var(--acc)}
+html.mobile .edate{font-size:20px;color:#B8B4AC}
+html.mobile .pay{font-size:40px;line-height:1}
+html.mobile .callrow{display:flex;align-items:center;gap:16px;min-width:0}
+html.mobile .ring{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+html.mobile .ringin{width:72px;height:72px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:28px}
+html.mobile #stage.evening .ringin{background:#12141A}
+html.mobile .ehero{display:flex;flex-direction:column;gap:6px;padding:4px 2px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);background:#141820;color:#F2F0EB;border:1px solid #3a3328;border-radius:999px;padding:12px 18px;font:18px/1.35 Inter,system-ui,sans-serif;opacity:0;pointer-events:none;z-index:80;transition:opacity .2s ease,transform .2s ease;max-width:min(560px,calc(100% - 32px));text-align:center;box-sizing:border-box}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#ambient{--as:1;display:none;position:fixed;inset:0;z-index:40;background:#07060a;color:#f4f1ea;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#ambient.on{display:block}
+html.ambient-on,html.ambient-on body{overflow:hidden !important;height:100%}
+#ambient-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;background:#07060a}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(6,5,10,.94) 0%,rgba(6,5,10,.86) 18%,rgba(6,5,10,.62) 32%,rgba(6,5,10,.28) 40%,rgba(6,5,10,0) 52%)}
+.dash-back{position:absolute;top:calc(16px * var(--as));right:calc(18px * var(--as));z-index:3;background:rgba(0,0,0,.38);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:calc(8px * var(--as)) calc(14px * var(--as));font-family:Silkscreen,ui-monospace,monospace;font-size:calc(12px * var(--as));letter-spacing:.4px;cursor:pointer}
+.dash-back:focus{outline:none;color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 7px #f59e0b}
+.hud{position:absolute;left:0;top:0;bottom:0;width:41%;z-index:2;box-sizing:border-box;padding:calc(16px * var(--as)) calc(22px * var(--as)) calc(10px * var(--as)) calc(26px * var(--as));display:flex;flex-direction:column;gap:calc(6px * var(--as));overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.hud::-webkit-scrollbar{width:0;height:0}
+.hud-main{display:flex;flex-direction:column;gap:calc(6px * var(--as));min-width:0}
+.hud-foot{margin-top:auto;display:flex;flex-direction:column;gap:calc(6px * var(--as));min-width:0}
+.clockrow{display:flex;align-items:flex-end;gap:calc(10px * var(--as));min-width:0}
+.lofi-clock{font-family:Silkscreen,ui-monospace,monospace;font-size:calc(62px * var(--as));line-height:.9;color:#fff;letter-spacing:-1px;white-space:nowrap}
+.ampm{font-family:Silkscreen,ui-monospace,monospace;font-size:calc(16px * var(--as));color:#f59e0b;padding-bottom:calc(8px * var(--as));letter-spacing:1px}
+.a-date{font-family:Silkscreen,ui-monospace,monospace;font-size:calc(15px * var(--as));letter-spacing:1px;color:#f4f1ea}
+.a-wx{display:flex;align-items:center;gap:calc(8px * var(--as));min-width:0;font-size:calc(18px * var(--as));font-weight:600;color:#fff}
+.a-wx svg{width:calc(22px * var(--as));height:calc(22px * var(--as));flex:none;image-rendering:pixelated}
+.a-scene{font-family:Silkscreen,ui-monospace,monospace;font-size:calc(11px * var(--as));color:#e7c39a;letter-spacing:.4px}
+.quote{margin:calc(2px * var(--as)) 0 0;min-width:0}
+.quote p{margin:0;font-size:calc(20px * var(--as));line-height:1.35;font-weight:500;color:#f7f4ee}
+.quote em{font-style:normal;font-weight:650;color:#fb923c}
+.quote em.b{color:#f59e0b}
+.quote .by{margin-top:calc(4px * var(--as));font-size:calc(13px * var(--as));color:#b7b1a6}
+.quote.swap{animation:qin .45s steps(5,end)}
+@keyframes qin{from{opacity:.15;transform:translateY(calc(4px * var(--as)))}to{opacity:1;transform:none}}
+.glass{background:rgba(12,10,16,.62);border:1px solid rgba(255,255,255,.1);border-radius:calc(14px * var(--as));padding:calc(8px * var(--as)) calc(10px * var(--as));display:flex;flex-direction:column;gap:calc(5px * var(--as));min-width:0}
+.glass .k{font-family:Silkscreen,ui-monospace,monospace;font-size:calc(11px * var(--as));letter-spacing:.6px;color:#d6d0c6;text-transform:uppercase}
+.ev{display:flex;gap:calc(8px * var(--as));align-items:baseline;min-width:0;color:rgba(255,255,255,.72);font-size:calc(15px * var(--as));line-height:1.3}
+.ev .when{flex:none;font-family:Silkscreen,ui-monospace,monospace;font-size:calc(11px * var(--as));color:#f59e0b;white-space:nowrap}
+.ev .what{min-width:0;overflow-wrap:anywhere}
+.ev.on{color:#fff}
+.ev.on .what{font-weight:650}
+.glass .clear{font-size:calc(15px * var(--as));color:#d6d0c6}
+.pr{display:flex;gap:calc(8px * var(--as));align-items:baseline;min-width:0;font-size:calc(15px * var(--as));line-height:1.3}
+.pr i{flex:none;font-style:normal;font-family:Silkscreen,ui-monospace,monospace;font-size:calc(11px * var(--as));color:#fb923c}
+.pr span{min-width:0;overflow-wrap:anywhere}
+.radio{display:flex;align-items:center;gap:calc(10px * var(--as));width:100%;text-align:left;border-radius:999px;border:1px solid rgba(245,158,11,.5);background:rgba(22,14,8,.78);color:#f4f1ea;padding:calc(8px * var(--as)) calc(12px * var(--as)) calc(8px * var(--as)) calc(10px * var(--as));cursor:pointer;font-family:Inter,system-ui,sans-serif;min-width:0}
+.radio:focus{outline:none;box-shadow:0 0 0 3px #fff,0 0 0 7px #f59e0b}
+.eq{display:flex;align-items:flex-end;gap:3px;height:calc(18px * var(--as));flex:none;width:calc(22px * var(--as))}
+.eq i{display:block;width:calc(3px * var(--as));height:40%;background:#f59e0b;transform-origin:bottom}
+.eq i:nth-child(2){height:90%}
+.eq i:nth-child(3){height:60%}
+.eq i:nth-child(4){height:75%}
+.eq.on i{animation:eqb .8s steps(4,end) infinite}
+.eq.on i:nth-child(2){animation-delay:.12s}
+.eq.on i:nth-child(3){animation-delay:.28s}
+.eq.on i:nth-child(4){animation-delay:.06s}
+@keyframes eqb{0%{transform:scaleY(.35)}50%{transform:scaleY(1)}100%{transform:scaleY(.5)}}
+.radio .meta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.radio .kicker{font-family:Silkscreen,ui-monospace,monospace;font-size:calc(10px * var(--as));color:#f59e0b;letter-spacing:.4px}
+.radio .track{font-size:calc(14px * var(--as));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio .state{flex:none;font-family:Silkscreen,ui-monospace,monospace;font-size:calc(10px * var(--as));letter-spacing:.5px;color:#fbbf24}
+.hint{font-size:calc(12px * var(--as));color:rgba(255,255,255,.45);letter-spacing:.2px}
+.hint .for-ph{display:none}
+html.mobile #ambient.on{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html.mobile #ambient-canvas{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;display:block}
+html.mobile .vignette{height:56.25vw;background:linear-gradient(180deg,rgba(7,6,10,0) 42%,rgba(7,6,10,.72) 78%,#07060a 100%)}
+html.mobile .dash-back{position:fixed;top:12px;left:12px;right:auto;font-size:11px;padding:8px 12px}
+html.mobile .hud{position:relative;width:100%;left:auto;top:auto;bottom:auto;margin-top:-36px;padding:0 16px 28px;overflow:visible}
+html.mobile .lofi-clock{font-size:46px}
+html.mobile .ampm{font-size:13px;padding-bottom:6px}
+html.mobile .a-date{font-size:13px}
+html.mobile .a-wx{font-size:16px}
+html.mobile .a-wx svg{width:20px;height:20px}
+html.mobile .a-scene{font-size:11px}
+html.mobile .quote p{font-size:18px}
+html.mobile .quote .by{font-size:13px}
+html.mobile .glass{border-radius:14px;padding:10px 12px}
+html.mobile .glass .k,html.mobile .ev .when,html.mobile .pr i{font-size:11px}
+html.mobile .ev,.html.mobile .pr,.html.mobile .glass .clear{font-size:15px}
+html.mobile .radio{padding:10px 12px}
+html.mobile .radio .kicker,.html.mobile .radio .state{font-size:10px}
+html.mobile .radio .track{font-size:14px}
+html.mobile .hint{font-size:12px}
+html.mobile .hint .for-tv{display:none}
+html.mobile .hint .for-ph{display:inline}
+#ambient, #ambient *{box-sizing:border-box}
 </style>
+<script>
+/* Portrait phones only. A 960×540 landscape TV (Fully Kiosk) must stay on the scaled stage. */
+function wantMobile(){
+  var v = new URLSearchParams(location.search).get('view');
+  if (v === 'mobile') return true;
+  if (v === 'tv') return false;
+  var w = window.innerWidth || 0;
+  var h = window.innerHeight || 0;
+  if (w > 0 && w <= 600) return true;
+  if (w > 0 && h > w && w <= 768) return true;
+  return false;
+}
+if (wantMobile()) document.documentElement.classList.add('mobile');
+</script>
 </head>
 <body>
 <div id="stage"></div>
+<div id="ambient" aria-hidden="true">
+  <canvas id="ambient-canvas" width="320" height="180" tabindex="-1" aria-label="Pixel scene. Activate to change scene."></canvas>
+  <div class="vignette"></div>
+  <button type="button" class="dash-back" id="dash-back">Dashboard</button>
+  <div class="hud" id="ambient-hud"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
-/* ---- EDIT THESE ---- */
+/* Defaults if data.json cannot be loaded. Editable values live in data.json. */
 const CFG = {
   tz: 'America/Chicago',
   lat: 29.76, lon: -95.37,                 // Houston
@@ -34,9 +234,60 @@ const CFG = {
   callsDone: 0, callsGoal: 20,
   payTarget: '$400K', payBase: '$60K', payEarnedPct: 0,
   countdowns: [
-    { label: 'FAMU Be Out Day · Feb 25–27', date: '2027-02-25' },
+    { label: 'Rodeo Round Up · Feb 25–27', date: '2027-02-25' },
     { label: 'PTO carryover cap · Dec 31',   date: '2026-12-31' }
   ],
+  schedule: {
+    '2026-12-18': [
+      { time: '6:00–7:00', title: 'Gym — Strength' },
+      { time: '7:15–7:30', title: 'Day setup' },
+      { time: '8:00–9:00', title: 'Friday calls (~20 dials)' },
+      { time: '2:00–3:30', title: 'Tier B Outreach + Tier A Retries' },
+      { time: '3:30–4:15', title: 'Scoreboard + admin' }
+    ],
+    '2026-12-19': [
+      { time: '7:00–10:00', title: 'Long Ride' },
+      { time: '11:00–1:00', title: 'Realtor: showings & property checks' }
+    ],
+    '2026-12-20': [
+      { time: '7:30–9:00', title: 'Church' },
+      { time: '4:00–5:00', title: 'Weekly Review & Plan' },
+      { time: '5:00–5:30', title: "Approve next week's posts & DMs" }
+    ]
+  },
+  priorities: [
+    'Call batch — 20 dials',
+    'Weight plan — stay the course',
+    'Pipeline follow-ups'
+  ],
+  mediaApps: [
+    { name: 'YouTube', package: 'com.google.android.youtube.tv', url: 'https://www.youtube.com/tv' },
+    { name: 'Paramount+', package: 'com.cbs.ott', url: 'https://www.paramountplus.com' },
+    { name: 'Netflix', package: 'com.netflix.ninja', url: 'https://www.netflix.com' },
+    { name: 'Prime Video', package: 'com.amazon.amazonvideo.livingroom', url: 'https://www.primevideo.com' },
+    { name: 'IPTV', package: 'ar.tvplayer.tv', url: '' }
+  ],
+  outreach: {
+    updatedAt: '2026-12-18 1:50 PM CT',
+    today: { total: 18, manual: 0, bot: 18 },
+    week: { total: 173, manual: 2, bot: 171, start: '2026-12-14' },
+    month: { total: 622, manual: 79, bot: 543, start: '2026-12-01' },
+    note: 'Email only · calls/SMS unlinked'
+  },
+  pipeline: {
+    updatedAt: '2026-12-18',
+    activeSummary: '11 active · $976K priced · 70 meetings (20 Top 100)',
+    meetings: { total: 70, top100: 20 },
+    stages: [
+      { label: 'Lead', count: 4, volume: null, display: '4 · TBD' },
+      { label: 'Term sheet', count: 2, volume: null, display: '2 · TBD' },
+      { label: 'Submitted', count: 3, volume: 307500, display: '3 · $308K' },
+      { label: 'Underwriting', count: 2, volume: null, display: '2 · $669K' },
+      { label: 'Clear to close', count: 0, volume: 0, display: '0' },
+      { label: 'Funded', count: 6, volume: 4812513, display: '6 · $4.81M' },
+      { label: 'Fell out', count: 9, volume: null, display: '9 · $1.36M+' }
+    ]
+  },
   morningStart: 5, workStart: 8, eveningStart: 18
 };
 /* -------------------- */
@@ -44,7 +295,110 @@ const CFG = {
 const stage = document.getElementById('stage');
 const qs = new URLSearchParams(location.search);
 let wx = null;
+let mobile = document.documentElement.classList.contains('mobile');
+let amb = { on: false, scene: 0, quote: 0, track: 0, savedMode: null, raf: 0, dissolve: null, manual: false };
+let gfx = null;
+let idleTimer = 0;
 
+function num(v, fallback){
+  const n = typeof v === 'number' ? v : parseFloat(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+function applyData(data){
+  if (!data || typeof data !== 'object') return;
+  if (data.weight && typeof data.weight === 'object') {
+    CFG.weight = {
+      start: num(data.weight.start, CFG.weight.start),
+      current: num(data.weight.current, CFG.weight.current),
+      goal: num(data.weight.goal, CFG.weight.goal)
+    };
+  }
+  if (data.callsDone != null) CFG.callsDone = num(data.callsDone, CFG.callsDone);
+  if (data.callsGoal != null) CFG.callsGoal = num(data.callsGoal, CFG.callsGoal);
+  if (typeof data.payTarget === 'string') CFG.payTarget = data.payTarget;
+  if (typeof data.payBase === 'string') CFG.payBase = data.payBase;
+  if (data.payEarnedPct != null) CFG.payEarnedPct = num(data.payEarnedPct, CFG.payEarnedPct);
+  if (Array.isArray(data.countdowns)) CFG.countdowns = data.countdowns;
+  if (data.schedule && typeof data.schedule === 'object' && !Array.isArray(data.schedule)) CFG.schedule = data.schedule;
+  if (Array.isArray(data.priorities)) {
+    const next = data.priorities.map(priorityText).filter(Boolean);
+    if (next.length) CFG.priorities = next;
+  }
+  if (Array.isArray(data.mediaApps)) {
+    CFG.mediaApps = data.mediaApps.filter(function(a){ return a && typeof a === 'object'; }).map(function(a){
+      return {
+        name: String(a.name || 'App'),
+        package: typeof a.package === 'string' ? a.package : '',
+        url: typeof a.url === 'string' ? a.url : ''
+      };
+    });
+  }
+  if (data.outreach && typeof data.outreach === 'object') CFG.outreach = readOutreach(data.outreach);
+  if (data.pipeline && typeof data.pipeline === 'object') CFG.pipeline = readPipeline(data.pipeline);
+}
+function countText(n){
+  const x = Number(n);
+  return Number.isFinite(x) ? String(Math.round(x)) : '0';
+}
+function readBucket(o, fallback){
+  const f = fallback || { total: 0, manual: 0, bot: 0 };
+  if (!o || typeof o !== 'object') return Object.assign({}, f);
+  const out = {
+    total: num(o.total, f.total),
+    manual: num(o.manual, f.manual),
+    bot: num(o.bot, f.bot)
+  };
+  if (typeof o.start === 'string') out.start = o.start;
+  else if (f.start) out.start = f.start;
+  return out;
+}
+function readOutreach(o){
+  const base = CFG.outreach;
+  return {
+    updatedAt: typeof o.updatedAt === 'string' ? o.updatedAt : base.updatedAt,
+    today: readBucket(o.today, base.today),
+    week: readBucket(o.week, base.week),
+    month: readBucket(o.month, base.month),
+    note: typeof o.note === 'string' ? o.note : base.note
+  };
+}
+function readPipeline(p){
+  const base = CFG.pipeline;
+  const stages = Array.isArray(p.stages) ? p.stages.filter(function(s){ return s && typeof s === 'object' && s.label; }).map(function(s){
+    return {
+      label: String(s.label),
+      count: s.count == null ? null : num(s.count, 0),
+      volume: s.volume == null ? null : num(s.volume, 0),
+      display: typeof s.display === 'string' && s.display ? s.display : null
+    };
+  }) : base.stages;
+  const meetings = (p.meetings && typeof p.meetings === 'object') ? {
+    total: num(p.meetings.total, base.meetings.total),
+    top100: num(p.meetings.top100, base.meetings.top100)
+  } : base.meetings;
+  return {
+    updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : base.updatedAt,
+    activeSummary: typeof p.activeSummary === 'string' ? p.activeSummary : base.activeSummary,
+    meetings: meetings,
+    stages: stages && stages.length ? stages : base.stages
+  };
+}
+async function loadData(){
+  try {
+    const u = new URL('data.json', location.href);
+    u.searchParams.set('t', String(Date.now()));
+    const res = await fetch(u.toString(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(String(res.status));
+    applyData(await res.json());
+    render();
+  } catch (e) { /* keep embedded defaults */ }
+}
+
+function resetStageBox(){
+  stage.style.transform = 'none';
+  stage.style.left = '0px';
+  stage.style.top = '0px';
+}
 function fit(){
   const de = document.documentElement;
   const cands = [innerWidth, de.clientWidth, screen.width].filter(x => x > 0);
@@ -62,7 +416,15 @@ function fit(){
     d.textContent = 'inner ' + innerWidth + 'x' + innerHeight + '  client ' + de.clientWidth + 'x' + de.clientHeight + '  screen ' + screen.width + 'x' + screen.height + '  dpr ' + devicePixelRatio + '  scale ' + s.toFixed(3);
   }
 }
-addEventListener('resize', fit); fit();
+function layout(){
+  mobile = wantMobile();
+  document.documentElement.classList.toggle('mobile', mobile);
+  if (mobile) resetStageBox();
+  else fit();
+  syncAmbientScale();
+}
+addEventListener('resize', function(){ layout(); render(); });
+layout();
 
 function nowParts(){
   const d = new Date();
@@ -73,8 +435,20 @@ function nowParts(){
     minute: parseInt(f({ minute:'numeric' }), 10),
     time: f({ hour:'numeric', minute:'2-digit' }),
     date: f({ weekday:'long', month:'long', day:'numeric' }),
+    wd: f({ weekday:'short' }),
+    mon: f({ month:'short' }),
+    dayNum: f({ day:'numeric' }),
+    clock: f({ hour:'numeric', minute:'2-digit', hour12:true }),
     ymd: f({ year:'numeric', month:'2-digit', day:'2-digit' }).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2')
   };
+}
+function addDaysYmd(ymd, days){
+  const p = String(ymd).split('-').map(Number);
+  const dt = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(dt.getUTCDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
 }
 function daysUntil(ymd, target){
   return Math.round((Date.parse(target + 'T00:00:00Z') - Date.parse(ymd + 'T00:00:00Z')) / 86400000);
@@ -85,6 +459,11 @@ function mode(h){
   if (h >= CFG.morningStart && h < CFG.workStart) return 'morning';
   if (h >= CFG.workStart && h < CFG.eveningStart) return 'work';
   return 'evening';
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
 }
 const wxCodes = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 function wxMain(){ return wx ? Math.round(wx.temp) + '° · ' + (wxCodes[wx.code] || '—') : '—'; }
@@ -107,7 +486,7 @@ function countdownsCard(n){
   return '<div class="card" style="gap:10px"><div class="lbl">Countdowns</div>' +
     CFG.countdowns.map(c => {
       const d = daysUntil(n.ymd, c.date);
-      return '<div class="between" style="font-size:26px"><span>' + c.label + '</span><span style="color:var(--acc);font-weight:700">' +
+      return '<div class="between" style="font-size:26px"><span>' + esc(c.label) + '</span><span style="color:var(--acc);font-weight:700">' +
         (d < 0 ? 'done' : d + (d === 1 ? ' day' : ' days')) + '</span></div>';
     }).join('') + '</div>';
 }
@@ -120,59 +499,1198 @@ function weightCard(){
     '<div class="bar"><div style="width:' + pct.toFixed(1) + '%"></div></div>' +
     '<div class="between" style="font-size:26px"><span class="dim">Latest ' + w.current.toFixed(1) + ' lb</span><span class="dim">' + left + ' lb to go</span></div></div>';
 }
-function todayCard(title){
-  return '<div class="card" style="flex:1"><div class="lbl">' + title + '</div>' +
-    '<div class="row"><span class="t">8:00–10:00</span><span>Call block</span></div>' +
-    '<div class="row"><span class="t">10:30</span><span>Field day: drop-ins</span></div>' +
-    '<div class="row dim" style="font-size:26px">Live calendar connects later</div></div>';
+function scheduleEntries(ymd){
+  const list = CFG.schedule && CFG.schedule[ymd];
+  return Array.isArray(list) ? list : [];
+}
+function scheduleCard(title, ymd){
+  const items = scheduleEntries(ymd);
+  const body = items.length
+    ? '<div class="sched">' + items.map(ev =>
+        '<div class="row"><span class="t">' + esc(ev && ev.time) + '</span><span class="what">' + esc(ev && ev.title) + '</span></div>'
+      ).join('') + '</div>'
+    : '<div class="empty">No events scheduled</div>';
+  return '<div class="card sched-card"><div class="lbl">' + esc(title) + '</div>' + body + '</div>';
+}
+const PIPE = ['Lead','Term sheet','Submitted','Underwriting','Clear to close','Funded','Fell out'];
+function pipeColor(i){ return i===5 ? '#6FCF97' : i===6 ? '#EB8A7A' : '#9AA0AA'; }
+function pipelineStages(){
+  const stages = CFG.pipeline && Array.isArray(CFG.pipeline.stages) ? CFG.pipeline.stages : null;
+  if (stages && stages.length) return stages;
+  return PIPE.map(function(label){ return { label: label, display: null }; });
+}
+function stageDisplay(s){
+  return s && typeof s.display === 'string' && s.display ? s.display : '–';
+}
+function pipelineFoot(){
+  const p = CFG.pipeline || {};
+  const bits = [];
+  if (p.activeSummary) bits.push(p.activeSummary);
+  if (p.meetings && (p.meetings.total != null || p.meetings.top100 != null)) {
+    const meetingBit = countText(p.meetings.total) + ' meetings (' + countText(p.meetings.top100) + ' Top 100)';
+    if (!p.activeSummary || p.activeSummary.indexOf(meetingBit) === -1) bits.push(meetingBit);
+  }
+  return bits.join(' · ');
+}
+function pipelineCard(size){
+  const fs = size || 26;
+  const foot = pipelineFoot();
+  const rows = pipelineStages().map(function(s, i){
+    return '<div class="between pipe-row" style="font-size:' + fs + 'px"><span>' + esc(s.label) + '</span><span style="color:' + pipeColor(i) + '">' + esc(stageDisplay(s)) + '</span></div>';
+  }).join('');
+  const footHtml = foot ? '<div class="dim pipe-foot">' + esc(foot) + '</div>' : '';
+  return '<div class="card pipe-card"' + (size ? '' : ' style="flex:1"') + '><div class="lbl">LendingOne pipeline</div>' + footHtml + rows + '</div>';
+}
+function outreachCard(){
+  const o = CFG.outreach || {};
+  const today = o.today || { total: 0, manual: 0, bot: 0 };
+  const week = o.week || today;
+  const month = o.month || today;
+  const note = o.note ? '<div class="dim out-note">' + esc(o.note) + '</div>' : '';
+  const row = function(label, b){
+    return '<div class="between out-row"><span>' + label + '</span><span><b>' + countText(b.total) + '</b> <span class="dim out-meta">' + countText(b.manual) + ' manual · ' + countText(b.bot) + ' bot</span></span></div>';
+  };
+  return '<div class="card out-card"><div class="lbl">Total outreach</div>' + note +
+    '<div class="out-hero"><span class="sg out-total">' + countText(today.total) + '</span><div class="out-split"><span class="man">Manual ' + countText(today.manual) + '</span> · <span class="bot">Bot ' + countText(today.bot) + '</span></div></div>' +
+    row('This week', week) + row('Month', month) + '</div>';
 }
 
-function render(){
-  const n = nowParts(), m = mode(n.hour);
-  stage.className = m === 'evening' ? 'evening' : '';
-  stage.style.setProperty('--acc', m === 'evening' ? '#C9A26A' : '#F0B35A');
+function lofiTextBtn(){
+  return '<button type="button" class="lofi-text" data-lofi="1">Lofi</button>';
+}
+function header(small, big, time){
+  return '<div class="between" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:18px"><div class="lbl">' + small + '</div>' +
+    lofiTextBtn() + '</div>' +
+    '<h1 class="sg" style="margin:0;font-size:64px;line-height:1.05">' + big + '</h1></div>' +
+    '<div class="sg" style="font-size:96px;line-height:1;color:var(--acc)">' + time + '</div></div>';
+}
+function pills(m){
+  return '<div class="pills">' + ['morning','work','evening'].map(name =>
+    '<button type="button" class="pill' + (name === m ? ' on' : '') + '" data-mode="' + name + '" aria-pressed="' + (name === m ? 'true' : 'false') + '">' +
+    name.charAt(0).toUpperCase() + name.slice(1) + '</button>'
+  ).join('') +
+  '<button type="button" class="pill lofi" data-lofi="1">Lofi</button></div>';
+}
+function mobileHead(small, big, time){
+  return '<div class="mhead"><div class="lbl">' + esc(small) + '</div><h1 class="sg">' + esc(big) + '</h1><div class="sg mtime">' + esc(time) + '</div></div>';
+}
+function mobileCountdowns(n){
+  return '<div class="card"><div class="lbl">Countdowns</div>' +
+    CFG.countdowns.map(c => {
+      const d = daysUntil(n.ymd, c.date);
+      return '<div class="between"><span>' + esc(c.label) + '</span><span style="color:var(--acc);font-weight:700">' +
+        (d < 0 ? 'done' : d + (d === 1 ? ' day' : ' days')) + '</span></div>';
+    }).join('') + '</div>';
+}
+function mobileWeight(){
+  const w = CFG.weight;
+  const pct = Math.max(0, Math.min(100, (w.start - w.current) / (w.start - w.goal) * 100));
+  const left = (w.current - w.goal).toFixed(1);
+  return '<div class="card"><div class="lbl">Weight goal</div>' +
+    '<div class="between"><span>' + w.start.toFixed(1) + ' lb start</span><span style="color:var(--acc);font-weight:600">' + w.goal.toFixed(1) + ' lb goal</span></div>' +
+    '<div class="bar"><div style="width:' + pct.toFixed(1) + '%"></div></div>' +
+    '<div class="between"><span class="dim">Latest ' + w.current.toFixed(1) + ' lb</span><span class="dim">' + left + ' lb to go</span></div></div>';
+}
+function mobileCallCounter(){
+  const deg = Math.min(360, CFG.callsGoal ? CFG.callsDone / CFG.callsGoal * 360 : 0);
+  return '<div class="card"><div class="lbl">Call counter</div><div class="callrow">' +
+    '<div class="ring" style="background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg)"><div class="ringin sg">' + esc(CFG.callsDone) + '</div></div>' +
+    '<div class="sub">of ' + esc(CFG.callsGoal) + ' in today\'s batch</div></div></div>';
+}
+function mobilePay(){
+  return '<div class="card"><div class="lbl">12-month pay target</div><div class="between"><span class="sg pay">' + esc(CFG.payTarget) + '</span><span class="dim sub">base ' + esc(CFG.payBase) + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div>';
+}
+function renderMobile(n, m){
+  document.documentElement.style.background = m === 'evening' ? '#0A0B0E' : '#0F1115';
+  let body = '';
+  if (m === 'work') {
+    body = mobileHead('Houston · Work mode', n.date, n.time) +
+      '<div class="stack">' + scheduleCard('Today', n.ymd) + mobileCallCounter() + outreachCard() + pipelineCard(16) + mobilePay() +
+      '<div class="card"><div class="lbl">Weather</div><div class="sg wx-main">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wxSub()) + '</div></div>' +
+      mobileWeight() + mobileCountdowns(n) + '</div>';
+  } else if (m === 'morning') {
+    const mins = (CFG.workStart - n.hour) * 60 - n.minute;
+    body = mobileHead('Houston · Morning mode', 'Good morning, Ross', n.time) +
+      '<div class="stack"><div class="card"><div class="lbl">Weather · Houston</div><div class="sg wx-morn">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wxSub()) + '</div></div>' +
+      scheduleCard('Today', n.ymd) +
+      '<div class="card"><div class="lbl">Calls start in</div><div class="sg countdown">' + Math.floor(mins/60) + 'h ' + (mins%60) + 'm</div><div class="dim sub">8:00 AM · batch of ' + esc(CFG.callsGoal) + '</div></div>' +
+      mobileWeight() + mobileCountdowns(n) + '</div>';
+  } else {
+    body = '<div class="ehero"><div class="lbl">Houston · Evening mode</div><div class="sg eclock">' + esc(n.time.replace(/\s?[AP]M/, '')) + '</div><div class="edate">' + esc(n.date) + '</div></div>' +
+      '<div class="stack"><div class="card"><div class="lbl">Tonight</div><div class="sg wx-main">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wx ? 'Low ' + Math.round(wx.lo) + '° · Tomorrow high ' + Math.round(wx.hiT) + '°' : '') + '</div></div>' +
+      mobileWeight() + scheduleCard('Tomorrow', addDaysYmd(n.ymd, 1)) + mobileCountdowns(n) + '</div>';
+  }
+  stage.innerHTML = pills(m) + dockHtml() + body;
+}
+function renderTv(n, m){
+  document.documentElement.style.background = '';
   let h = '';
   if (m === 'work') {
     const deg = Math.min(360, CFG.callsDone / CFG.callsGoal * 360);
     h = header('Houston · Work mode', n.date, n.time) +
-    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;flex:1">' +
-      '<div class="col">' + todayCard('Today') +
-        '<div class="card" style="flex:1"><div class="lbl">Call counter</div><div style="display:flex;align-items:center;gap:32px">' +
-        '<div style="width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg);display:flex;align-items:center;justify-content:center"><div class="sg" style="width:140px;height:140px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:64px">' + CFG.callsDone + '</div></div>' +
-        '<div style="font-size:28px">of ' + CFG.callsGoal + ' in today\'s batch</div></div></div></div>' +
-      '<div class="col"><div class="card" style="flex:1"><div class="lbl">LendingOne pipeline</div>' +
-        ['Lead','Term sheet','Submitted','Underwriting','Clear to close','Funded','Fell out'].map((s,i)=>'<div class="between" style="font-size:30px"><span>' + s + '</span><span style="color:' + (i===5?'#6FCF97':i===6?'#EB8A7A':'#9AA0AA') + '">–</span></div>').join('') + '</div>' +
-        '<div class="card" style="gap:16px"><div class="lbl">12-month pay target</div><div class="between"><span class="sg" style="font-size:56px">' + CFG.payTarget + '</span><span style="font-size:28px" class="dim">base ' + CFG.payBase + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div></div>' +
+    '<div class="board" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">' +
+      '<div class="col work-col">' + scheduleCard('Today', n.ymd) +
+        '<div class="card call-card"><div class="lbl">Call counter</div><div style="display:flex;align-items:center;gap:22px">' +
+        '<div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg);display:flex;align-items:center;justify-content:center;flex:none"><div class="sg" style="width:92px;height:92px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:44px">' + CFG.callsDone + '</div></div>' +
+        '<div style="font-size:26px">of ' + CFG.callsGoal + ' in today\'s batch</div></div></div>' +
+        outreachCard() + '</div>' +
+      '<div class="col work-col">' + pipelineCard(0) +
+        '<div class="card" style="gap:16px"><div class="lbl">12-month pay target</div><div class="between"><span class="sg" style="font-size:56px">' + esc(CFG.payTarget) + '</span><span style="font-size:28px" class="dim">base ' + esc(CFG.payBase) + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div></div>' +
       '<div class="col"><div class="card"><div class="lbl">Weather</div><div class="sg" style="font-size:48px">' + wxMain() + '</div><div style="font-size:26px" class="dim">' + wxSub() + '</div></div>' +
         weightCard() + countdownsCard(n) + '</div>' +
     '</div>';
   } else if (m === 'morning') {
     const mins = (CFG.workStart - n.hour) * 60 - n.minute;
     h = header('Houston · Morning mode', 'Good morning, Ross', n.time) +
-    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;flex:1">' +
-      '<div class="col"><div class="card" style="gap:16px"><div class="lbl">Weather · Houston</div><div class="sg" style="font-size:72px">' + wxMain() + '</div><div style="font-size:28px" class="dim">' + wxSub() + '</div></div>' + todayCard('Today') + '</div>' +
+    '<div class="board" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px">' +
+      '<div class="col"><div class="card" style="gap:16px"><div class="lbl">Weather · Houston</div><div class="sg" style="font-size:72px">' + wxMain() + '</div><div style="font-size:28px" class="dim">' + wxSub() + '</div></div>' + scheduleCard('Today', n.ymd) + '</div>' +
       '<div class="col"><div class="card" style="gap:12px"><div class="lbl">Calls start in</div><div class="sg" style="font-size:100px;line-height:1.1;color:var(--acc)">' + Math.floor(mins/60) + 'h ' + (mins%60) + 'm</div><div style="font-size:28px" class="dim">8:00 AM · batch of ' + CFG.callsGoal + '</div></div>' +
         weightCard() + countdownsCard(n) + '</div>' +
     '</div>';
   } else {
-    h = '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;flex:1">' +
-      '<div class="col"><div style="display:flex;flex-direction:column;gap:8px;padding:8px 8px 0"><div class="lbl">Houston · Evening mode</div>' +
+    h = '<div class="board" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px">' +
+      '<div class="col"><div style="display:flex;flex-direction:column;gap:8px;padding:8px 8px 0"><div style="display:flex;align-items:center;gap:18px"><div class="lbl">Houston · Evening mode</div>' + lofiTextBtn() + '</div>' +
         '<div class="sg" style="font-size:180px;line-height:1;color:var(--acc)">' + n.time.replace(/\s?[AP]M/, '') + '</div><div style="font-size:44px;color:#B8B4AC">' + n.date + '</div></div>' +
         '<div class="card" style="gap:12px"><div class="lbl">Tonight</div><div class="sg" style="font-size:48px">' + wxMain() + '</div><div style="font-size:26px" class="dim">' + (wx ? 'Low ' + Math.round(wx.lo) + '° · Tomorrow high ' + Math.round(wx.hiT) + '°' : '') + '</div></div>' +
         weightCard() + '</div>' +
-      '<div class="col">' + todayCard('Tomorrow') + countdownsCard(n) + '</div>' +
+      '<div class="col">' + scheduleCard('Tomorrow', addDaysYmd(n.ymd, 1)) + countdownsCard(n) + '</div>' +
     '</div>';
   }
-  stage.innerHTML = h;
+  stage.innerHTML = h + dockHtml();
 }
-function header(small, big, time){
-  return '<div class="between" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><div class="lbl">' + small + '</div>' +
-    '<h1 class="sg" style="margin:0;font-size:64px;line-height:1.05">' + big + '</h1></div>' +
-    '<div class="sg" style="font-size:96px;line-height:1;color:var(--acc)">' + time + '</div></div>';
+function render(){
+  const n = nowParts(), m = mode(n.hour);
+  stage.className = m === 'evening' ? 'evening' : '';
+  stage.style.setProperty('--acc', m === 'evening' ? '#C9A26A' : '#F0B35A');
+  if (mobile) renderMobile(n, m);
+  else renderTv(n, m);
+  if (amb.on) refreshAmbientLive();
 }
-render(); loadWx();
+function syncUrl(){
+  const query = qs.toString();
+  history.replaceState(null, '', query ? '?' + query : location.pathname);
+}
+document.addEventListener('click', function(e){
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('[data-lofi]')) { enterAmbient(); return; }
+  const appBtn = t.closest('[data-app]');
+  if (appBtn) {
+    launchApp(CFG.mediaApps[parseInt(appBtn.getAttribute('data-app'), 10)]);
+    return;
+  }
+  const btn = t.closest('.pill');
+  if (!btn || !mobile) return;
+  const next = btn.getAttribute('data-mode');
+  if (next !== 'morning' && next !== 'work' && next !== 'evening') return;
+  qs.set('mode', next);
+  syncUrl();
+  render();
+});
+/* Ambient Lofi screensaver + media dock. Procedural audio and pixel scenes stay self-contained. */
+function priorityText(p){
+  if (typeof p === 'string') return p.trim();
+  if (p && typeof p.text === 'string') return p.text.trim();
+  if (p && typeof p.title === 'string') return p.title.trim();
+  return '';
+}
+function appLook(app){
+  const blob = ((app && app.name) || '') + ' ' + ((app && app.package) || '');
+  const n = blob.toLowerCase();
+  if (n.indexOf('youtube') >= 0) return { bg:'#E11D2E', mark:'yt' };
+  if (n.indexOf('paramount') >= 0 || n.indexOf('cbs.ott') >= 0) return { bg:'#0064FF', mark:'p' };
+  if (n.indexOf('netflix') >= 0) return { bg:'#E50914', mark:'n' };
+  if (n.indexOf('prime') >= 0 || n.indexOf('amazonvideo') >= 0) return { bg:'#1399C6', mark:'pv' };
+  if (n.indexOf('iptv') >= 0 || n.indexOf('tvplayer') >= 0 || n.indexOf('tivi') >= 0) return { bg:'#6D28D9', mark:'tv' };
+  return { bg:'#334155', mark:'gen' };
+}
+function markHtml(kind, name){
+  if (kind === 'yt' || kind === 'pv') return '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M8 5.2v13.6L19.2 12z"/></svg>';
+  if (kind === 'p') return '<span class="glyph">P+</span>';
+  if (kind === 'n') return '<span class="glyph">N</span>';
+  if (kind === 'tv') return '<span class="glyph">TV</span>';
+  return '<span class="glyph">' + esc(String(name || '?').slice(0, 2).toUpperCase()) + '</span>';
+}
+function dockHtml(){
+  const apps = (CFG.mediaApps || []).map(function(app, i){
+    const look = appLook(app);
+    return '<button type="button" class="dock-tile" tabindex="0" data-app="' + i + '" style="--tile:' + look.bg + '" aria-label="Launch ' + esc(app.name) + '"><span class="mark">' + markHtml(look.mark, app.name) + '</span><span class="nm">' + esc(app.name) + '</span></button>';
+  }).join('');
+  return '<div class="dock" role="toolbar" aria-label="Media apps">' + apps +
+    '<button type="button" class="dock-tile dock-lofi" tabindex="0" data-lofi="1" aria-label="Start Ambient Lofi"><span class="mark"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="nm">Lofi</span></button></div>';
+}
+function launchApp(app){
+  if (!app) return;
+  const fully = window.fully;
+  if (fully && typeof fully.startApplication === 'function' && app.package) {
+    try { fully.startApplication(app.package); return; } catch (e) {}
+  }
+  if (app.url) { window.open(app.url, '_blank', 'noopener,noreferrer'); return; }
+  showToast((app.name || 'This app') + ' opens from the TV app. Add a web link in data.json to launch it here.');
+}
+let toastTimer = 0;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+function idleSeconds(){
+  const raw = qs.get('idle');
+  if (raw == null || raw === '') return 120;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) return 120;
+  return n;
+}
+function armIdle(){
+  clearTimeout(idleTimer);
+  const s = idleSeconds();
+  if (s === 0 || amb.on) return;
+  idleTimer = setTimeout(enterAmbient, s * 1000);
+}
+function resetIdle(){ armIdle(); }
+function syncAmbientScale(){
+  const root = document.getElementById('ambient');
+  if (!root) return;
+  if (document.documentElement.classList.contains('mobile')) { root.style.setProperty('--as', '1'); return; }
+  const s = Math.min((window.innerWidth || 960) / 960, (window.innerHeight || 540) / 540);
+  root.style.setProperty('--as', String(Math.max(0.8, Math.min(s, 2.4)).toFixed(3)));
+}
+function hash(n){
+  n = (n | 0) ^ 0x9e3779b9;
+  n = Math.imul(n ^ (n >>> 16), 0x85ebca6b);
+  n = Math.imul(n ^ (n >>> 13), 0xc2b2ae35);
+  return (n ^ (n >>> 16)) >>> 0;
+}
+const SCENES = ['rain','cloudy','golden','night','christmas','newyear','halloween'];
+const SCENE_ALIAS = { rain:'rain', rainy:'rain', storm:'rain', drizzle:'rain', cloudy:'cloudy', overcast:'cloudy', clouds:'cloudy', golden:'golden', day:'golden', clear:'golden', sunset:'golden', night:'night', christmas:'christmas', holiday:'christmas', xmas:'christmas', newyear:'newyear', nye:'newyear', fireworks:'newyear', halloween:'halloween', spooky:'halloween' };
+const SCENE_TITLES = { rain:'Rainy evening', cloudy:'Overcast dusk', golden:'Golden hour', night:'Clear night', christmas:'Holiday night', newyear:"New Year's eve", halloween:'Halloween' };
+const TOWERS = [[4,28,58],[34,18,78],[54,34,48],[90,22,96],[114,30,64],[146,18,112],[166,38,72],[206,24,124],[232,32,86],[266,18,136],[286,34,78]];
+const FAR = [[0,46,28],[48,54,40],[104,40,26],[148,62,46],[214,48,34],[266,54,50]];
+const DISS = new Uint8Array(160 * 90);
+for (let di = 0; di < DISS.length; di++) DISS[di] = hash(di + 3) & 255;
+const QUOTES = [
+  { by:'Charlie Munger', parts:['To get what you want, you have to ', ['deserve',0], ' what you want.'] },
+  { parts:['Build something that ', ['compounds',0], ' while you ', ['sleep',1], '.'] },
+  { parts:['Discipline is choosing what you want ', ['most',0], ' over what you want ', ['now',1], '.'] },
+  { by:'Ram Dass', parts:["We're all just ", ['walking',0], ' each other ', ['home',1], '.'] },
+  { parts:['The score takes care of itself when the ', ['process',0], ' is honest.'] },
+  { parts:[['Small bets',0], ', ', ['repeated',1], ', beat one heroic sprint.'] },
+  { parts:['Protect the ', ['morning',0], '. The day spends whatever you don\'t.'] },
+  { parts:[['Attention',0], ' is the only capital that ', ['compounds',1], ' daily.'] },
+  { parts:['Do the work in front of you. Leave the ', ['outcome',0], ' alone.'] },
+  { parts:['A ', ['quiet',0], ' hour is worth more than a loud plan.'] },
+  { parts:['Wealth is what you keep and what you ', ['keep building',0], '.'] },
+  { parts:['Show up when it\'s ', ['boring',0], '. That\'s the whole edge.'] },
+  { parts:[['Rest',0], ' is part of the work, not a reward for finishing it.'] },
+  { parts:['Make it ', ['simple',0], ' enough to do again ', ['tomorrow',1], '.'] },
+  { parts:['You don\'t rise to your goals. You fall to your ', ['systems',0], '.'] },
+  { parts:['Be ', ['patient',0], ' with results and impatient with ', ['effort',1], '.'] }
+];
+const TRACKS = [
+  { name:'Lamp in the Window', bpm:74, chords:[[50,53,57,60,64],[55,59,62,65],[48,52,55,59,64],[57,60,64,67]] },
+  { name:'Wet Pavement', bpm:80, chords:[[53,56,60,63,67],[58,61,65,68],[51,55,58,62],[56,60,63,67]] },
+  { name:'Golden Railing', bpm:72, chords:[[52,55,59,62,66],[57,61,64,69],[50,54,57,61],[59,62,66,69]] },
+  { name:'After Midnight', bpm:84, chords:[[57,60,64,67],[50,53,57,60,64],[55,60,62,65,69],[48,52,55,59,62]] },
+  { name:'Slow Snow', bpm:68, chords:[[48,51,55,58,62],[53,56,60,63,67],[58,62,65,69],[51,55,58,62]] }
+];
+const LOFI = { ctx:null, out:null, keys:null, drums:null, noise:null, crackle:null, nodes:[], timer:null, next:0, bar:0, muted:true };
+function quoteHtml(q){
+  const body = q.parts.map(function(p){
+    if (typeof p === 'string') return esc(p);
+    return '<em' + (p[1] ? ' class="b"' : '') + '>' + esc(p[0]) + '</em>';
+  }).join('');
+  return '<p>' + body + '</p>' + (q.by ? '<div class="by">' + esc(q.by) + '</div>' : '');
+}
+function eventRange(timeStr){
+  const re = /(\d{1,2}):(\d{2})/g;
+  const a = re.exec(String(timeStr || ''));
+  if (!a) return null;
+  const b = re.exec(String(timeStr || ''));
+  let sh = +a[1], sm = +a[2];
+  let eh = b ? +b[1] : sh + 1, em = b ? +b[2] : 0;
+  if (sh >= 1 && sh <= 5) sh += 12;
+  if (eh < sh) eh += 12;
+  if (eh === sh && em <= sm) eh += 12;
+  return { start: sh * 60 + sm, end: eh * 60 + em };
+}
+function scheduleHtml(n){
+  const items = scheduleEntries(n.ymd).map(function(ev){ return { ev: ev, range: eventRange(ev && ev.time) }; });
+  const nowM = n.hour * 60 + n.minute;
+  let idx = -1;
+  for (let i = 0; i < items.length; i++) {
+    const r = items[i].range;
+    if (!r || r.end > nowM) { idx = i; break; }
+  }
+  if (idx < 0) return '<div class="k">Next up</div><div class="clear">Clear for the rest of today.</div>';
+  const rows = items.slice(idx, idx + 3);
+  const cur = rows[0].range;
+  const now = cur && cur.start <= nowM && cur.end > nowM;
+  return '<div class="k">' + (now ? 'Now' : 'Next up') + '</div>' + rows.map(function(row, i){
+    return '<div class="ev' + (i === 0 ? ' on' : '') + '"><span class="when">' + esc(row.ev && row.ev.time) + '</span><span class="what">' + esc(row.ev && row.ev.title) + '</span></div>';
+  }).join('');
+}
+function prioritiesHtml(){
+  const list = (CFG.priorities || []).map(priorityText).filter(Boolean).slice(0, 3);
+  const body = list.length ? list.map(function(text, i){
+    return '<div class="pr"><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + esc(text) + '</span></div>';
+  }).join('') : '<div class="clear">Nothing pinned for today.</div>';
+  return '<div class="k">Today\'s focus</div>' + body;
+}
+function wxKind(hour){
+  if (!wx) return 'unknown';
+  const c = wx.code;
+  if ([95,96,99].indexOf(c) >= 0) return 'storm';
+  if ([51,53,55,56,57,61,63,65,66,67,80,81,82].indexOf(c) >= 0) return 'rain';
+  if ([71,73,75,77,85,86].indexOf(c) >= 0) return 'snow';
+  if ([45,48].indexOf(c) >= 0) return 'fog';
+  if ([2,3].indexOf(c) >= 0) return 'cloudy';
+  if (hour >= 20 || hour < 6) return 'night';
+  return 'clear';
+}
+function weatherIconSvg(kind){
+  if (kind === 'rain') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="12" height="4" fill="#e6edf7"/><rect x="1" y="7" width="14" height="3" fill="#d5deee"/><rect x="4" y="12" width="1" height="3" fill="#7dd3fc"/><rect x="8" y="12" width="1" height="3" fill="#7dd3fc"/><rect x="12" y="12" width="1" height="3" fill="#7dd3fc"/></svg>';
+  if (kind === 'storm') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4" width="12" height="4" fill="#e6edf7"/><rect x="1" y="6" width="14" height="3" fill="#d5deee"/><rect x="7" y="10" width="2" height="2" fill="#fbbf24"/><rect x="6" y="12" width="2" height="2" fill="#fbbf24"/></svg>';
+  if (kind === 'snow') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="12" height="4" fill="#e6edf7"/><rect x="4" y="11" width="2" height="2" fill="#fff"/><rect x="8" y="12" width="2" height="2" fill="#fff"/><rect x="12" y="11" width="2" height="2" fill="#fff"/></svg>';
+  if (kind === 'fog') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4" width="12" height="2" fill="#d5deee"/><rect x="1" y="8" width="14" height="2" fill="#c5d0e0"/><rect x="3" y="12" width="10" height="2" fill="#b7c3d4"/></svg>';
+  if (kind === 'cloudy') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="6" width="8" height="4" fill="#e6edf7"/><rect x="6" y="4" width="7" height="4" fill="#d5deee"/><rect x="2" y="8" width="12" height="3" fill="#f8fafc"/></svg>';
+  if (kind === 'night') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="#f3e7c8"/><rect x="6" y="2" width="7" height="8" fill="#14102a"/></svg>';
+  if (kind === 'clear') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="1" width="2" height="3" fill="#fbbf24"/><rect x="7" y="12" width="2" height="3" fill="#fbbf24"/><rect x="1" y="7" width="3" height="2" fill="#fbbf24"/><rect x="12" y="7" width="3" height="2" fill="#fbbf24"/><rect x="5" y="5" width="6" height="6" fill="#fde68a"/></svg>';
+  return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="7" width="12" height="2" fill="#d6d0c6"/></svg>';
+}
+function holidayScene(ymd){
+  const p = String(ymd || '').split('-');
+  const m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  if (m === 12 && d >= 1 && d <= 26) return 'christmas';
+  if ((m === 12 && d >= 27) || (m === 1 && d <= 2)) return 'newyear';
+  if (m === 10 && d >= 15 && d <= 31) return 'halloween';
+  return '';
+}
+function weatherScene(){
+  const hour = nowParts().hour;
+  const c = wx ? wx.code : null;
+  const rain = [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99];
+  const cloudy = [2,3,45,48,71,73,75,77,85,86];
+  if (c != null && rain.indexOf(c) >= 0) return 'rain';
+  if (c != null && cloudy.indexOf(c) >= 0) return 'cloudy';
+  if (hour >= 20 || hour < 6) return 'night';
+  return 'golden';
+}
+function initialSceneIndex(){
+  const raw = (qs.get('scene') || '').toLowerCase();
+  if (SCENE_ALIAS[raw]) return Math.max(0, SCENES.indexOf(SCENE_ALIAS[raw]));
+  const holi = holidayScene(nowParts().ymd);
+  if (holi) return SCENES.indexOf(holi);
+  return Math.max(0, SCENES.indexOf(weatherScene()));
+}
+function maybeAdoptWeather(){
+  if (!amb.on || amb.manual || amb.dissolve) return;
+  if (qs.get('scene')) return;
+  if (holidayScene(nowParts().ymd)) return;
+  const idx = SCENES.indexOf(weatherScene());
+  if (idx >= 0 && idx !== amb.scene) amb.scene = idx;
+}
+function vgrad(ctx, y, h, c1, c2){
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, y, 320, h);
+}
+function tri(ctx, cx, top, w, h, color){
+  ctx.fillStyle = color;
+  const H = Math.max(1, h | 0), W = Math.max(2, w | 0);
+  for (let row = 0; row < H; row++) {
+    const tw = Math.max(2, Math.round(W * ((row + 1) / H)));
+    ctx.fillRect((cx - tw / 2) | 0, (top + row) | 0, tw, 1);
+  }
+}
+function drawSkyline(ctx, ground, opt){
+  opt = opt || {};
+  const list = opt.towers || TOWERS;
+  const hs = opt.hscale || 1;
+  for (let i = 0; i < list.length; i++) {
+    const x = list[i][0], w = list[i][1], h = Math.max(8, Math.round(list[i][2] * hs));
+    const y = ground - h;
+    ctx.fillStyle = i % 2 ? (opt.body || '#1a1428') : (opt.body2 || '#261c34');
+    ctx.fillRect(x, y, w, h);
+    if (h > 90 && !opt.short) {
+      ctx.fillStyle = '#120e18';
+      ctx.fillRect(x + (w >> 1), y - 12, 2, 12);
+      ctx.fillStyle = Math.sin((opt.t || 0) * 3 + i) > 0 ? '#ff5a5a' : '#6a3030';
+      ctx.fillRect(x + (w >> 1), y - 14, 2, 2);
+    }
+    const lit = opt.lit != null ? opt.lit : 0.5;
+    for (let wy = y + 4; wy < ground - 3; wy += 5) {
+      for (let wx = x + 2; wx < x + w - 2; wx += 4) {
+        const n = hash(wx * 13 + wy * 7 + i * 97);
+        if ((n % 100) >= lit * 100) continue;
+        ctx.fillStyle = (n % 5 === 0) ? (opt.win2 || '#9ad7ff') : (opt.win || '#ffb15c');
+        ctx.fillRect(wx, wy, 2, 2);
+      }
+    }
+  }
+}
+function drawFar(ctx, ground, color, hs){
+  ctx.fillStyle = color;
+  for (let i = 0; i < FAR.length; i++) {
+    const h = Math.round(FAR[i][2] * (hs || 1));
+    ctx.fillRect(FAR[i][0], ground - h, FAR[i][1], h);
+  }
+}
+function horizonGlow(ctx, y, color){
+  const g = ctx.createLinearGradient(0, y - 24, 0, y + 6);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, color);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, y - 24, 320, 30);
+}
+function drawCloud(ctx, x, y, s, color){
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 16 * s, 6 * s);
+  ctx.fillRect(x + 3 * s, y - 4 * s, 10 * s, 5 * s);
+  ctx.fillRect(x + 8 * s, y - 1 * s, 12 * s, 5 * s);
+}
+function driftingClouds(ctx, t, y, speed, scale, color, count){
+  for (let i = 0; i < count; i++) {
+    const x = ((i * 96 + t * speed) % 420) - 50;
+    drawCloud(ctx, x | 0, y + (i % 3) * 10, scale, color);
+  }
+}
+function drawStars(ctx, t, limitY){
+  for (let i = 0; i < 52; i++) {
+    const x = hash(i * 19) % 320;
+    const y = hash(i * 47) % (limitY || 108);
+    ctx.globalAlpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.2 + i));
+    ctx.fillStyle = i % 8 === 0 ? '#ffe6b0' : '#e7eeff';
+    ctx.fillRect(x, y, i % 11 === 0 ? 2 : 1, i % 11 === 0 ? 2 : 1);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawMoon(ctx, x, y, r){
+  ctx.fillStyle = '#f4e7c4';
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = 'rgba(196,176,140,.55)';
+  ctx.fillRect(x - 4, y - 1, 3, 2);
+  ctx.fillRect(x + 2, y + 3, 2, 2);
+}
+function drawSun(ctx, x, y, r){
+  ctx.fillStyle = 'rgba(255,214,150,.22)';
+  ctx.beginPath(); ctx.arc(x, y, r + 16, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#ffe3ad';
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#fff6de';
+  ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, 6.2832); ctx.fill();
+}
+function drawRail(ctx, y, color){
+  ctx.fillStyle = color || '#3c3450';
+  ctx.fillRect(0, y, 320, 3);
+  for (let x = 6; x < 320; x += 14) ctx.fillRect(x, y, 2, 14);
+  ctx.fillRect(0, y + 12, 320, 2);
+}
+function drawLamp(ctx, x, y){
+  ctx.fillStyle = 'rgba(255,196,110,.13)';
+  ctx.beginPath(); ctx.arc(x, y + 6, 46, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = 'rgba(255,186,90,.20)';
+  ctx.beginPath(); ctx.arc(x, y, 22, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#6d583c';
+  ctx.fillRect(x - 1, y + 6, 3, 30);
+  ctx.fillRect(x - 7, y + 34, 15, 3);
+  ctx.fillStyle = '#f0c27a';
+  ctx.fillRect(x - 11, y - 2, 22, 9);
+  ctx.fillStyle = '#ffe7b8';
+  ctx.fillRect(x - 8, y, 16, 4);
+}
+function drawMug(ctx, x, y, t){
+  ctx.fillStyle = '#f3e6d4';
+  ctx.fillRect(x, y, 18, 14);
+  ctx.fillStyle = '#6b3a28';
+  ctx.fillRect(x + 2, y + 2, 14, 4);
+  ctx.fillStyle = '#fffaf4';
+  ctx.fillRect(x + 17, y + 3, 4, 8);
+  ctx.fillStyle = 'rgba(255,255,255,.9)';
+  for (let i = 0; i < 4; i++) {
+    const sy = y - 4 - ((t * 16 + i * 5) % 18);
+    const sx = x + 5 + Math.sin(t * 2.4 + i) * 3;
+    ctx.fillRect(sx | 0, sy | 0, 2, 3);
+  }
+}
+function reflectStrip(ctx, ground, h){
+  const c = gfx.flip;
+  if (c.height !== h) c.height = h;
+  const sx = c.getContext('2d', { alpha: true });
+  sx.imageSmoothingEnabled = false;
+  sx.clearRect(0, 0, 320, h);
+  sx.save();
+  sx.translate(0, h);
+  sx.scale(1, -1);
+  sx.drawImage(ctx.canvas, 0, Math.max(0, ground - h), 320, h, 0, 0, 320, h);
+  sx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  ctx.drawImage(c, 0, ground);
+  ctx.restore();
+  ctx.fillStyle = 'rgba(8,6,16,.12)';
+  ctx.fillRect(0, ground, 320, 180 - ground);
+}
+function drawRain(ctx, t, ground){
+  for (let i = 0; i < 100; i++) {
+    const x = (i * 37 + t * 120) % 360 - 16;
+    const y = (i * 23 + t * 210) % (ground + 36) - 14;
+    if (x < 158 && y > 16 && y < ground - 6) continue;
+    ctx.globalAlpha = 0.62 + (i % 3) * 0.12;
+    ctx.fillStyle = i % 4 === 0 ? '#f8fbff' : '#c5dff8';
+    const len = i % 3 === 0 ? 10 : 6;
+    ctx.fillRect(x | 0, y | 0, 1, len);
+    if (i % 4 === 0) ctx.fillRect((x + 1) | 0, (y + 2) | 0, 1, len - 3);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawTree(ctx, cx, base, h, t){
+  const greens = ['#14532d','#166534','#15803d'];
+  for (let i = 0; i < 3; i++) tri(ctx, cx, base - h + i * (h * 0.24), h * 0.7 - i * 10, h * 0.46, greens[i]);
+  ctx.fillStyle = '#6b3e2a';
+  ctx.fillRect(cx - 4, base - 14, 8, 14);
+  for (let i = 0; i < 18; i++) {
+    const layer = i % 3;
+    const top = base - h + layer * (h * 0.24);
+    const th = h * 0.46;
+    const row = (i % 5) / 5;
+    const y = top + 8 + row * (th - 12);
+    const tw = (h * 0.7 - layer * 10) * ((y - top) / th);
+    const x = cx + (i % 2 ? 1 : -1) * (tw * 0.32);
+    const on = Math.sin(t * 3.1 + i * 1.4) > -0.65;
+    ctx.fillStyle = on ? (i % 2 ? '#ffd56a' : '#ef4444') : '#4a3428';
+    ctx.fillRect(x | 0, y | 0, 2, 2);
+  }
+  ctx.fillStyle = '#ffe08a';
+  ctx.fillRect(cx - 1, base - h - 7, 3, 3);
+  ctx.fillRect(cx - 3, base - h - 5, 7, 2);
+}
+function drawFire(ctx, x, y, w, h, t){
+  ctx.fillStyle = '#5a382c';
+  ctx.fillRect(x - 6, y, w + 12, 6);
+  ctx.fillStyle = '#140a08';
+  ctx.fillRect(x, y + 6, w, h - 6);
+  ctx.fillStyle = '#7a3b32';
+  ctx.fillRect(x - 6, y + 6, 6, h - 6);
+  ctx.fillRect(x + w, y + 6, 6, h - 6);
+  ctx.fillStyle = '#3f2a22';
+  ctx.fillRect(x + 4, y + h - 8, w - 8, 5);
+  const frame = Math.floor(t * 8);
+  const tongues = 4;
+  for (let i = 0; i < tongues; i++) {
+    const fh = Math.round(h * 0.42) + (hash(frame * 5 + i * 19) % Math.round(h * 0.38));
+    const cx = x + 8 + i * ((w - 14) / (tongues - 1));
+    const top = y + h - 6 - fh;
+    tri(ctx, cx, top, 14, fh, i % 2 ? '#ea580c' : '#dc2626');
+    tri(ctx, cx, top + fh * 0.38, 8, fh * 0.62, '#fb923c');
+    tri(ctx, cx, top + fh * 0.58, 4, fh * 0.4, '#fde68a');
+  }
+}
+function stocking(ctx, x, y, color){
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 8, 14);
+  ctx.fillRect(x + 5, y + 11, 6, 5);
+  ctx.fillStyle = '#f6f1e6';
+  ctx.fillRect(x, y, 8, 3);
+}
+function gift(ctx, x, y, c, ribbon){
+  ctx.fillStyle = c;
+  ctx.fillRect(x, y, 14, 10);
+  ctx.fillStyle = ribbon;
+  ctx.fillRect(x + 6, y, 2, 10);
+  ctx.fillRect(x, y + 4, 14, 2);
+}
+function garland(ctx, x, y, w, t){
+  ctx.fillStyle = '#3f6212';
+  ctx.fillRect(x, y, w, 3);
+  for (let i = 8; i < w - 4; i += 10) {
+    const on = Math.sin(t * 3 + i) > -0.45;
+    ctx.fillStyle = on ? (i % 20 ? '#fbbf24' : '#ef4444') : '#4a3428';
+    ctx.fillRect(x + i, y + 3, 2, 2);
+  }
+}
+function burst(ctx, x, y, t, period, phase, color){
+  const age = (t + phase) % period;
+  if (age > 1.35 || age < 0.05) return;
+  const r = (age - 0.05) * 30;
+  ctx.fillStyle = color;
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * 6.2832 + phase;
+    const px = x + Math.cos(a) * r;
+    const py = y + Math.sin(a) * r * 0.72 + age * age * 8;
+    ctx.globalAlpha = Math.max(0, 1 - age / 1.35);
+    ctx.fillRect(px | 0, py | 0, 2, 2);
+  }
+  ctx.globalAlpha = 1;
+}
+function pumpkin(ctx, x, y, s, t){
+  ctx.fillStyle = 'rgba(255,140,40,.18)';
+  ctx.beginPath(); ctx.arc(x, y, s + 5, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#ea580c';
+  ctx.beginPath(); ctx.arc(x, y, s, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#c2410c';
+  ctx.fillRect(x - 1, y - s + 2, 2, s * 2 - 4);
+  ctx.fillStyle = '#65a30d';
+  ctx.fillRect(x - 1, y - s - 4, 2, 5);
+  const glow = 0.75 + 0.25 * Math.sin(t * 5);
+  ctx.globalAlpha = glow;
+  ctx.fillStyle = '#fde68a';
+  ctx.fillRect(x - 5, y - 2, 2, 3);
+  ctx.fillRect(x + 3, y - 2, 2, 3);
+  ctx.fillRect(x - 3, y + 3, 6, 2);
+  ctx.globalAlpha = 1;
+}
+function house(ctx, x, y, w, h, wall){
+  tri(ctx, x + w / 2, y - 16, w + 10, 18, '#241830');
+  ctx.fillStyle = wall;
+  ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(x + 4, y + 6, 5, 6);
+  ctx.fillRect(x + w - 10, y + 6, 5, 6);
+  ctx.fillStyle = '#3b2418';
+  ctx.fillRect(x + (w >> 1) - 3, y + h - 12, 7, 12);
+}
+function balconyBase(ctx, ground, floor){
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, ground, 320, 180 - ground);
+}
+function sceneRain(ctx, t){
+  vgrad(ctx, 0, 132, '#140818', '#c45c48');
+  driftingClouds(ctx, t, 18, 6, 2, 'rgba(70,60,90,.45)', 4);
+  horizonGlow(ctx, 132, 'rgba(255,140,70,.28)');
+  drawFar(ctx, 132, '#2a1830', 1);
+  drawSkyline(ctx, 132, { body:'#161022', body2:'#241830', lit:0.62, t:t });
+  balconyBase(ctx, 132, '#100c14');
+  reflectStrip(ctx, 132, 46);
+  drawRail(ctx, 124, '#4a3c58');
+  ctx.fillStyle = '#100c14';
+  ctx.fillRect(0, 0, 168, 11);
+  ctx.fillStyle = '#2a2034';
+  ctx.fillRect(0, 11, 168, 3);
+  ctx.fillRect(164, 11, 3, 114);
+  drawLamp(ctx, 236, 108);
+  drawMug(ctx, 196, 146, t);
+  drawRain(ctx, t, 156);
+  ctx.fillStyle = 'rgba(214,232,255,.55)';
+  for (let i = 0; i < 12; i++) ctx.fillRect((((170 + i * 12 + t * 18) % 140) | 0) + 170, 158 + (i % 3) * 4, 6, 1);
+}
+function sceneCloudy(ctx, t){
+  vgrad(ctx, 0, 136, '#5c6478', '#d2b5a4');
+  driftingClouds(ctx, t, 16, 10, 3, 'rgba(232,226,220,.55)', 5);
+  driftingClouds(ctx, t + 20, 40, 6, 2, 'rgba(120,128,146,.40)', 3);
+  horizonGlow(ctx, 136, 'rgba(255,170,110,.25)');
+  drawFar(ctx, 136, '#4a4458', 1);
+  drawSkyline(ctx, 136, { body:'#2a2838', body2:'#3a364c', win:'#ffb15c', win2:'#f0d2a0', lit:0.58, t:t });
+  balconyBase(ctx, 136, '#1a1822');
+  drawRail(ctx, 128, '#5c5870');
+  drawLamp(ctx, 228, 116);
+}
+function sceneGolden(ctx, t){
+  vgrad(ctx, 0, 78, '#f08a5a', '#ffd29a');
+  vgrad(ctx, 78, 60, '#ffd29a', '#ffb07a');
+  drawSun(ctx, 262, 58, 12);
+  driftingClouds(ctx, t, 22, 8, 2, 'rgba(255,236,214,.42)', 4);
+  horizonGlow(ctx, 138, 'rgba(255,190,90,.35)');
+  drawFar(ctx, 138, '#7a4a58', 1);
+  drawSkyline(ctx, 138, { body:'#5a3044', body2:'#6e3c50', win:'#ffe1a8', win2:'#fff6de', lit:0.42, t:t });
+  balconyBase(ctx, 138, '#3a2430');
+  drawRail(ctx, 130, '#6a4038');
+  drawLamp(ctx, 214, 118);
+  drawMug(ctx, 176, 152, t);
+}
+function sceneNight(ctx, t){
+  vgrad(ctx, 0, 140, '#070b1c', '#24315f');
+  drawStars(ctx, t, 120);
+  drawMoon(ctx, 274, 34, 11);
+  horizonGlow(ctx, 140, 'rgba(80,110,190,.22)');
+  drawFar(ctx, 140, '#14182e', 1);
+  drawSkyline(ctx, 140, { body:'#121628', body2:'#1c2440', lit:0.7, t:t });
+  balconyBase(ctx, 140, '#0c0e16');
+  drawRail(ctx, 132, '#2e3548');
+  drawLamp(ctx, 230, 118);
+  drawMug(ctx, 190, 154, t);
+}
+function sceneChristmas(ctx, t){
+  ctx.fillStyle = '#1a1014';
+  ctx.fillRect(0, 0, 320, 180);
+  ctx.fillStyle = '#120c10';
+  ctx.fillRect(0, 164, 320, 16);
+  ctx.fillStyle = '#7f1d1d';
+  ctx.fillRect(156, 168, 78, 8);
+  ctx.fillStyle = '#f0d7a0';
+  ctx.fillRect(156, 170, 78, 2);
+  const x0 = 148, y0 = 14, ww = 162, wh = 90;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x0, y0, ww, wh);
+  ctx.clip();
+  vgrad(ctx, y0, wh, '#241848', '#e08a68');
+  drawStars(ctx, t, y0 + 50);
+  drawMoon(ctx, 286, 34, 8);
+  drawFar(ctx, y0 + wh, '#3a2048', 0.8);
+  drawSkyline(ctx, y0 + wh, { body:'#1a1228', body2:'#2a1840', lit:0.72, t:t, hscale:0.42, short:true });
+  ctx.fillStyle = '#fff';
+  for (let i = 0; i < 34; i++) {
+    const sp = 12 + (i % 5) * 4;
+    const sx = x0 + ((i * 29 + t * sp) % ww);
+    const sy = y0 + ((i * 17 + t * sp * 0.8) % wh);
+    ctx.globalAlpha = 0.75;
+    ctx.fillRect(sx | 0, sy | 0, i % 6 === 0 ? 2 : 1, i % 6 === 0 ? 2 : 1);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  ctx.fillStyle = '#5c4034';
+  ctx.fillRect(x0 - 4, y0 - 4, ww + 8, 4);
+  ctx.fillRect(x0 - 4, y0 + wh, ww + 8, 5);
+  ctx.fillRect(x0 - 4, y0, 4, wh);
+  ctx.fillRect(x0 + ww, y0, 4, wh);
+  garland(ctx, x0, y0 - 2, ww, t);
+  drawTree(ctx, 198, 172, 118, t);
+  gift(ctx, 168, 158, '#b91c1c', '#fde68a');
+  gift(ctx, 214, 160, '#166534', '#fecaca');
+  ctx.fillStyle = '#5c4034';
+  ctx.fillRect(228, 116, 28, 3);
+  stocking(ctx, 230, 119, '#b91c1c');
+  stocking(ctx, 242, 119, '#166534');
+  drawFire(ctx, 262, 108, 46, 60, t);
+  ctx.fillStyle = 'rgba(255,140,60,.10)';
+  ctx.fillRect(230, 120, 80, 50);
+}
+function sceneNewyear(ctx, t){
+  vgrad(ctx, 0, 150, '#070814', '#1d2450');
+  drawStars(ctx, t, 90);
+  drawMoon(ctx, 48, 28, 8);
+  horizonGlow(ctx, 150, 'rgba(255,190,80,.16)');
+  drawFar(ctx, 150, '#14182c', 1);
+  drawSkyline(ctx, 150, { body:'#121624', body2:'#1b2340', lit:0.75, t:t });
+  balconyBase(ctx, 150, '#090b12');
+  burst(ctx, 188, 42, t, 2.4, 0.2, '#fde68a');
+  burst(ctx, 246, 30, t, 2.8, 1.1, '#fb923c');
+  burst(ctx, 300, 48, t, 2.2, 0.6, '#fef3c7');
+  burst(ctx, 214, 58, t, 3.1, 1.8, '#fdba74');
+}
+function sceneHalloween(ctx, t){
+  vgrad(ctx, 0, 150, '#1a1030', '#c46b3a');
+  drawMoon(ctx, 270, 32, 12);
+  driftingClouds(ctx, t, 20, 7, 2, 'rgba(40,24,56,.35)', 3);
+  house(ctx, 150, 96, 42, 48, '#31243c');
+  house(ctx, 206, 88, 50, 56, '#3b2a28');
+  house(ctx, 268, 100, 40, 44, '#2a2438');
+  ctx.fillStyle = '#24180f';
+  ctx.fillRect(0, 144, 320, 36);
+  ctx.fillStyle = '#3f6212';
+  for (let x = 0; x < 320; x += 8) ctx.fillRect(x, 146, 3, 8);
+  pumpkin(ctx, 176, 156, 11, t);
+  pumpkin(ctx, 214, 160, 13, t + 0.4);
+  pumpkin(ctx, 252, 154, 10, t + 0.8);
+  pumpkin(ctx, 292, 158, 12, t + 1.1);
+  const leaves = ['#ea580c','#ca8a04','#b91c1c','#a16207'];
+  for (let i = 0; i < 16; i++) {
+    const x = (i * 53 + t * (14 + (i % 4))) % 340 - 8;
+    const y = (i * 37 + t * (10 + (i % 5))) % 170;
+    ctx.fillStyle = leaves[i % 4];
+    ctx.fillRect(x | 0, y | 0, 3, 2);
+    ctx.fillRect((x + 2) | 0, (y - 1) | 0, 2, 2);
+  }
+}
+const SCENE_DRAW = { rain:sceneRain, cloudy:sceneCloudy, golden:sceneGolden, night:sceneNight, christmas:sceneChristmas, newyear:sceneNewyear, halloween:sceneHalloween };
+function paintScene(ctx, name, t){
+  ctx.globalAlpha = 1;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  (SCENE_DRAW[name] || sceneNight)(ctx, t || 0);
+  ctx.globalAlpha = 1;
+}
+function initGfx(){
+  if (gfx) return true;
+  const canvas = document.getElementById('ambient-canvas');
+  if (!canvas || !canvas.getContext) return false;
+  const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true });
+  if (!ctx) return false;
+  ctx.imageSmoothingEnabled = false;
+  const off = document.createElement('canvas');
+  off.width = 320; off.height = 180;
+  const octx = off.getContext('2d', { alpha: false, willReadFrequently: true });
+  octx.imageSmoothingEnabled = false;
+  const flip = document.createElement('canvas');
+  flip.width = 320; flip.height = 40;
+  gfx = { canvas: canvas, ctx: ctx, off: off, octx: octx, flip: flip, frame: ctx.createImageData(320, 180) };
+  return true;
+}
+function blitDissolve(a, b, p){
+  const e = p * p * (3 - 2 * p);
+  const ad = a.data, bd = b.data, od = gfx.frame.data;
+  for (let y = 0; y < 180; y++) {
+    const by = y >> 1;
+    for (let x = 0; x < 320; x++) {
+      const n = DISS[by * 160 + (x >> 1)] / 255;
+      const src = n < e ? bd : ad;
+      const i = (y * 320 + x) << 2;
+      od[i] = src[i]; od[i + 1] = src[i + 1]; od[i + 2] = src[i + 2]; od[i + 3] = 255;
+    }
+  }
+  gfx.ctx.putImageData(gfx.frame, 0, 0);
+}
+function loop(now){
+  if (!amb.on || !gfx) return;
+  amb.raf = requestAnimationFrame(loop);
+  if (amb.dissolve) {
+    const p = (now - amb.dissolve.t0) / 450;
+    if (p >= 1) amb.dissolve = null;
+    else { blitDissolve(amb.dissolve.from, amb.dissolve.to, p); return; }
+  }
+  paintScene(gfx.ctx, SCENES[amb.scene], now / 1000);
+}
+function buildHud(){
+  document.getElementById('ambient-hud').innerHTML =
+    '<div class="hud-main"><div class="clockrow"><div class="lofi-clock" id="a-clock">–:–</div><div class="ampm" id="a-ampm"></div></div>' +
+    '<div class="a-date" id="a-date"></div><div class="a-wx"><span id="a-icon"></span><span id="a-wx"></span></div><div class="a-scene" id="a-scene"></div>' +
+    '<div class="quote" id="a-quote"></div><div class="glass" id="a-sched"></div><div class="glass" id="a-prio"></div></div>' +
+    '<div class="hud-foot"><button type="button" class="radio" id="a-radio" aria-label="Toggle lofi radio" aria-pressed="false">' +
+    '<span class="eq" id="a-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meta"><span class="kicker">lofi radio</span><span class="track" id="a-track"></span></span><span class="state" id="a-state">MUTED</span></button>' +
+    '<div class="hint"><span class="for-tv">OK next · M sound · BACK dashboard</span><span class="for-ph">Tap the picture for the next scene</span></div></div>';
+}
+function updateQuote(){
+  const el = document.getElementById('a-quote');
+  if (!el) return;
+  el.classList.remove('swap');
+  el.innerHTML = quoteHtml(QUOTES[amb.quote] || QUOTES[0]);
+  void el.offsetWidth;
+  el.classList.add('swap');
+}
+function updateTrack(){
+  const el = document.getElementById('a-track');
+  if (el) el.textContent = (TRACKS[amb.track] || TRACKS[0]).name;
+}
+function refreshAmbientLive(){
+  if (!amb.on) return;
+  maybeAdoptWeather();
+  const n = nowParts();
+  const parts = String(n.clock || '').trim().split(/\s+/);
+  const clock = document.getElementById('a-clock');
+  if (clock) clock.textContent = parts[0] || '–:–';
+  const ap = document.getElementById('a-ampm');
+  if (ap) ap.textContent = (parts[1] || '').replace(/\./g, '').toUpperCase();
+  const date = document.getElementById('a-date');
+  if (date) date.textContent = (n.wd + ' ' + n.mon + ' ' + n.dayNum).toUpperCase();
+  const icon = document.getElementById('a-icon');
+  if (icon) icon.innerHTML = weatherIconSvg(wxKind(n.hour));
+  const wxEl = document.getElementById('a-wx');
+  if (wxEl) wxEl.textContent = wx ? (Math.round(wx.temp) + '° ' + (wxCodes[wx.code] || '—') + ' · Houston') : '— · Houston';
+  const sc = document.getElementById('a-scene');
+  if (sc) sc.textContent = SCENE_TITLES[SCENES[amb.scene]] || '';
+  const sched = document.getElementById('a-sched');
+  if (sched) sched.innerHTML = scheduleHtml(n);
+  const prio = document.getElementById('a-prio');
+  if (prio) prio.innerHTML = prioritiesHtml();
+  if (gfx) gfx.canvas.setAttribute('aria-label', (SCENE_TITLES[SCENES[amb.scene]] || 'Pixel scene') + '. Activate to change scene.');
+}
+function urlWantsAmbient(){
+  return qs.get('mode') === 'lofi' || qs.get('ambient') === '1';
+}
+function enterAmbient(){
+  if (amb.on) return;
+  amb.savedMode = qs.get('mode');
+  amb.manual = !!qs.get('scene');
+  amb.on = true;
+  amb.scene = initialSceneIndex();
+  amb.quote = 0;
+  amb.track = amb.scene % TRACKS.length;
+  amb.dissolve = null;
+  qs.delete('ambient');
+  qs.set('mode', 'lofi');
+  syncUrl();
+  document.documentElement.classList.add('ambient-on');
+  const root = document.getElementById('ambient');
+  root.classList.add('on');
+  root.setAttribute('aria-hidden', 'false');
+  stage.setAttribute('aria-hidden', 'true');
+  clearTimeout(idleTimer);
+  syncAmbientScale();
+  initGfx();
+  buildHud();
+  updateQuote();
+  updateTrack();
+  refreshAmbientLive();
+  setPlayUi();
+  if (gfx) {
+    paintScene(gfx.ctx, SCENES[amb.scene], 0);
+    if (amb.raf) cancelAnimationFrame(amb.raf);
+    amb.raf = requestAnimationFrame(loop);
+  }
+  tryStart();
+  setTimeout(function(){ if (amb.on && gfx) { try { gfx.canvas.focus(); } catch (e) {} } }, 40);
+}
+function exitAmbient(){
+  if (!amb.on) return;
+  amb.on = false;
+  amb.dissolve = null;
+  if (amb.raf) cancelAnimationFrame(amb.raf);
+  amb.raf = 0;
+  stopAudio();
+  qs.delete('ambient');
+  if (amb.savedMode && amb.savedMode !== 'lofi') qs.set('mode', amb.savedMode);
+  else qs.delete('mode');
+  syncUrl();
+  document.documentElement.classList.remove('ambient-on');
+  const root = document.getElementById('ambient');
+  root.classList.remove('on');
+  root.setAttribute('aria-hidden', 'true');
+  stage.removeAttribute('aria-hidden');
+  render();
+  armIdle();
+}
+function cycleAmbient(){
+  if (!amb.on || !gfx || amb.dissolve) return;
+  const from = gfx.ctx.getImageData(0, 0, 320, 180);
+  amb.scene = (amb.scene + 1) % SCENES.length;
+  amb.quote = (amb.quote + 1) % QUOTES.length;
+  amb.track = (amb.track + 1) % TRACKS.length;
+  amb.manual = true;
+  paintScene(gfx.octx, SCENES[amb.scene], performance.now() / 1000);
+  amb.dissolve = { t0: performance.now(), from: from, to: gfx.octx.getImageData(0, 0, 320, 180) };
+  updateQuote();
+  updateTrack();
+  const sc = document.getElementById('a-scene');
+  if (sc) sc.textContent = SCENE_TITLES[SCENES[amb.scene]] || '';
+  silenceVoices();
+  tryStart();
+}
+function mtof(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function ensureGraph(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) throw new Error('no-audio');
+  if (!LOFI.ctx) {
+    LOFI.ctx = new AC();
+    LOFI.out = LOFI.ctx.createGain();
+    LOFI.out.gain.value = 0.0001;
+    const comp = LOFI.ctx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 2.5; comp.attack.value = 0.012; comp.release.value = 0.24;
+    LOFI.out.connect(comp); comp.connect(LOFI.ctx.destination);
+    LOFI.keys = LOFI.ctx.createBiquadFilter();
+    LOFI.keys.type = 'lowpass'; LOFI.keys.frequency.value = 1400; LOFI.keys.Q.value = 0.35;
+    LOFI.keys.connect(LOFI.out);
+    LOFI.drums = LOFI.ctx.createBiquadFilter();
+    LOFI.drums.type = 'lowpass'; LOFI.drums.frequency.value = 2400; LOFI.drums.Q.value = 0.4;
+    LOFI.drums.connect(LOFI.out);
+    const len = LOFI.ctx.sampleRate * 2;
+    const buf = LOFI.ctx.createBuffer(1, len, LOFI.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    LOFI.noise = buf;
+    LOFI.nodes = [];
+  }
+  if (!LOFI.crackle) {
+    const src = LOFI.ctx.createBufferSource();
+    src.buffer = LOFI.noise; src.loop = true;
+    const hp = LOFI.ctx.createBiquadFilter();
+    hp.type = 'highpass'; hp.frequency.value = 1600;
+    const g = LOFI.ctx.createGain(); g.gain.value = 0.016;
+    src.connect(hp); hp.connect(g); g.connect(LOFI.out);
+    src.start();
+    LOFI.crackle = src;
+  }
+}
+function rampGain(v){
+  if (!LOFI.out || !LOFI.ctx) return;
+  const g = LOFI.out.gain, t = LOFI.ctx.currentTime;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(Math.max(0.0001, g.value), t);
+  g.linearRampToValueAtTime(Math.max(0.0001, v), t + 0.08);
+}
+function trackNode(node){ LOFI.nodes.push(node); }
+function tone(time, freq, dur, peak, type, dest, detune){
+  const t0 = Math.max(time, LOFI.ctx.currentTime);
+  const o = LOFI.ctx.createOscillator();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t0);
+  if (detune) o.detune.value = detune;
+  const g = LOFI.ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.001, peak), t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(0.06, dur));
+  o.connect(g); g.connect(dest);
+  o.start(t0); o.stop(t0 + dur + 0.03);
+  trackNode(o);
+}
+function noiseHit(time, dur, peak, filterType, freq, dest){
+  const t0 = Math.max(time, LOFI.ctx.currentTime);
+  const src = LOFI.ctx.createBufferSource();
+  src.buffer = LOFI.noise;
+  const f = LOFI.ctx.createBiquadFilter();
+  f.type = filterType; f.frequency.value = freq;
+  const g = LOFI.ctx.createGain();
+  g.gain.setValueAtTime(Math.max(0.001, peak), t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(f); f.connect(g); g.connect(dest);
+  src.start(t0); src.stop(t0 + dur + 0.02);
+  trackNode(src);
+}
+function scheduleBar(time){
+  const tr = TRACKS[LOFI.track] || TRACKS[0];
+  const beat = 60 / tr.bpm;
+  const chord = tr.chords[LOFI.bar % tr.chords.length];
+  for (let i = 0; i < chord.length; i++) {
+    tone(time + i * 0.012, mtof(chord[i]), beat * 3.2, 0.045, 'sine', LOFI.keys, 0);
+    tone(time + i * 0.012, mtof(chord[i]) * 2, beat * 2.4, 0.012, 'triangle', LOFI.keys, 7);
+  }
+  tone(time + beat * 2, mtof(chord[chord.length - 1] + 12), beat * 1.3, 0.02, 'sine', LOFI.keys, 0);
+  tone(time, 150, 0.22, 0.5, 'sine', LOFI.drums, 0);
+  const k = LOFI.ctx.createOscillator();
+  const kt = Math.max(time, LOFI.ctx.currentTime);
+  k.frequency.setValueAtTime(140, kt);
+  k.frequency.exponentialRampToValueAtTime(46, kt + 0.14);
+  const kg = LOFI.ctx.createGain();
+  kg.gain.setValueAtTime(0.55, kt);
+  kg.gain.exponentialRampToValueAtTime(0.0001, kt + 0.26);
+  k.connect(kg); kg.connect(LOFI.drums);
+  k.start(kt); k.stop(kt + 0.28);
+  trackNode(k);
+  noiseHit(time, 0.04, 0.18, 'highpass', 900, LOFI.drums);
+  tone(time + beat * 2.5, 120, 0.18, 0.32, 'sine', LOFI.drums, 0);
+  noiseHit(time + beat, 0.12, 0.16, 'bandpass', 1800, LOFI.drums);
+  noiseHit(time + beat * 3, 0.12, 0.14, 'bandpass', 1800, LOFI.drums);
+  for (let s = 0; s < 8; s++) {
+    const swing = (s % 2) ? beat * 0.07 : 0;
+    noiseHit(time + s * (beat / 2) + swing, 0.04, s % 2 ? 0.03 : 0.055, 'highpass', 4500, LOFI.drums);
+  }
+  if (LOFI.bar % 2 === 0) noiseHit(time + beat * 1.6, 0.03, 0.04, 'bandpass', 3200, LOFI.out);
+}
+function scheduler(){
+  if (!LOFI.ctx) return;
+  const horizon = LOFI.ctx.currentTime + 0.32;
+  let guard = 0;
+  while (LOFI.next < horizon && guard < 4) {
+    scheduleBar(LOFI.next);
+    const beat = 60 / (TRACKS[LOFI.track] || TRACKS[0]).bpm;
+    LOFI.next += beat * 4;
+    LOFI.bar++;
+    guard++;
+  }
+}
+function silenceVoices(){
+  if (!LOFI.ctx) return;
+  const t = LOFI.ctx.currentTime;
+  (LOFI.nodes || []).forEach(function(n){ try { n.stop(t); } catch (e) {} });
+  LOFI.nodes = [];
+  LOFI.next = t + 0.06;
+  LOFI.bar = 0;
+}
+function audioAudible(){ return !!(LOFI.ctx && LOFI.ctx.state === 'running' && !LOFI.muted); }
+function setPlayUi(){
+  const on = audioAudible();
+  const eq = document.getElementById('a-eq');
+  const st = document.getElementById('a-state');
+  const btn = document.getElementById('a-radio');
+  if (eq) eq.classList.toggle('on', on);
+  if (st) st.textContent = on ? 'PLAY' : 'MUTED';
+  if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function tryStart(){
+  try { ensureGraph(); } catch (e) { setPlayUi(); return; }
+  LOFI.muted = false;
+  const ctx = LOFI.ctx;
+  const done = function(){
+    if (ctx.state === 'running' && !LOFI.muted) {
+      rampGain(0.72);
+      if (!LOFI.timer) {
+        LOFI.next = ctx.currentTime + 0.05;
+        LOFI.bar = 0;
+        LOFI.timer = setInterval(scheduler, 70);
+        scheduler();
+      }
+    }
+    setPlayUi();
+  };
+  if (ctx.state === 'suspended') {
+    const p = ctx.resume();
+    if (p && p.then) p.then(done).catch(function(){ setPlayUi(); });
+    else done();
+  } else done();
+}
+function toggleMute(){
+  try { ensureGraph(); } catch (e) { setPlayUi(); return; }
+  if (!LOFI.ctx || LOFI.ctx.state !== 'running' || LOFI.muted) {
+    LOFI.muted = false;
+    tryStart();
+    return;
+  }
+  LOFI.muted = true;
+  rampGain(0.0001);
+  setPlayUi();
+}
+function stopAudio(){
+  LOFI.muted = true;
+  if (LOFI.timer) clearInterval(LOFI.timer);
+  LOFI.timer = null;
+  silenceVoices();
+  if (LOFI.crackle) { try { LOFI.crackle.stop(); } catch (e) {} LOFI.crackle = null; }
+  if (LOFI.ctx && LOFI.ctx.state === 'running') LOFI.ctx.suspend();
+  setPlayUi();
+}
+function isOkKey(e){
+  return e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.key === 'Select' || e.code === 'NumpadEnter' || e.keyCode === 13 || e.keyCode === 23 || e.keyCode === 66;
+}
+function isBackKey(e){
+  return e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack' || e.key === 'BrowserBack' || e.key === 'XF86Back' || e.keyCode === 4 || e.keyCode === 27 || e.keyCode === 461;
+}
+function nudgeDock(e){
+  let dir = 0;
+  if (e.key === 'ArrowLeft' || e.keyCode === 21) dir = -1;
+  else if (e.key === 'ArrowRight' || e.keyCode === 22) dir = 1;
+  else if (e.key === 'ArrowUp' || e.keyCode === 19) dir = -1;
+  else if (e.key === 'ArrowDown' || e.keyCode === 20) dir = 1;
+  if (!dir) return;
+  const tiles = Array.prototype.slice.call(document.querySelectorAll('.dock-tile'));
+  if (!tiles.length) return;
+  const i = tiles.indexOf(document.activeElement);
+  const next = i < 0 ? 0 : (i + dir + tiles.length) % tiles.length;
+  tiles[next].focus();
+  e.preventDefault();
+}
+function onKey(e){
+  if (amb.on) {
+    if (e.repeat) return;
+    if (isBackKey(e)) { e.preventDefault(); exitAmbient(); return; }
+    if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMute(); return; }
+    if (isOkKey(e)) {
+      e.preventDefault();
+      const ae = document.activeElement;
+      if (ae && ae.id === 'dash-back') { exitAmbient(); return; }
+      if (ae && ae.id === 'a-radio') { toggleMute(); return; }
+      cycleAmbient();
+    }
+    return;
+  }
+  resetIdle();
+  nudgeDock(e);
+}
+['mousemove','click','touchstart','pointerdown'].forEach(function(ev){
+  window.addEventListener(ev, resetIdle, { passive: true });
+});
+window.addEventListener('keydown', onKey);
+document.addEventListener('click', function(e){
+  if (!amb.on || !e.target || !e.target.closest) return;
+  if (e.target.closest('#a-radio')) { e.preventDefault(); toggleMute(); }
+}, true);
+document.getElementById('dash-back').addEventListener('click', function(e){
+  e.preventDefault();
+  e.stopPropagation();
+  exitAmbient();
+});
+document.getElementById('ambient-canvas').addEventListener('click', function(){
+  if (amb.on) cycleAmbient();
+});
+
+render(); loadWx(); loadData();
+if (urlWantsAmbient()) enterAmbient();
+else armIdle();
 setInterval(render, 15000);
 setInterval(loadWx, 30*60*1000);
+setInterval(loadData, 5*60*1000);
 </script>
 </body>
 </html>
