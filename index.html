@@ -46,10 +46,21 @@ const qs = new URLSearchParams(location.search);
 let wx = null;
 
 function fit(){
-  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  const de = document.documentElement;
+  const cands = [innerWidth, de.clientWidth, screen.width].filter(x => x > 0);
+  const candsH = [innerHeight, de.clientHeight, screen.height].filter(x => x > 0);
+  const w = Math.min.apply(null, cands), h = Math.min.apply(null, candsH);
+  let s = Math.min(w/1920, h/1080);
+  const o = parseFloat(qs.get('scale'));
+  if (o > 0) s = o;
   stage.style.transform = 'scale(' + s + ')';
-  stage.style.left = ((innerWidth - 1920*s)/2) + 'px';
-  stage.style.top  = ((innerHeight - 1080*s)/2) + 'px';
+  stage.style.left = Math.max(0, (w - 1920*s)/2) + 'px';
+  stage.style.top  = Math.max(0, (h - 1080*s)/2) + 'px';
+  if (qs.get('debug')) {
+    let d = document.getElementById('dbg');
+    if (!d) { d = document.createElement('div'); d.id = 'dbg'; d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;background:#000c;color:#0f0;font:14px monospace;padding:6px 8px;white-space:pre'; document.body.appendChild(d); }
+    d.textContent = 'inner ' + innerWidth + 'x' + innerHeight + '  client ' + de.clientWidth + 'x' + de.clientHeight + '  screen ' + screen.width + 'x' + screen.height + '  dpr ' + devicePixelRatio + '  scale ' + s.toFixed(3);
+  }
 }
 addEventListener('resize', fit); fit();
 
