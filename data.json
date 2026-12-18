@@ -6,24 +6,24 @@
   "payBase": "$60K",
   "payEarnedPct": 0,
   "outreach": {
-    "updatedAt": "2026-12-18T10:32-06:00",
-    "today": { "total": 11, "manual": 0, "bot": 11 },
-    "week": { "total": 166, "manual": 2, "bot": 164, "start": "2026-12-14" },
-    "month": { "total": 615, "manual": 79, "bot": 536, "start": "2026-12-01" },
+    "updatedAt": "2026-12-18 1:50 PM CT",
+    "today": { "total": 18, "manual": 0, "bot": 18 },
+    "week": { "total": 173, "manual": 2, "bot": 171, "start": "2026-12-14" },
+    "month": { "total": 622, "manual": 79, "bot": 543, "start": "2026-12-01" },
     "note": "Email only · calls/SMS unlinked"
   },
   "pipeline": {
     "updatedAt": "2026-12-18",
-    "activeSummary": "16 active · $1.19M priced",
+    "activeSummary": "11 active · $976K priced · 70 meetings (20 Top 100)",
     "meetings": { "total": 70, "top100": 20 },
     "stages": [
-      { "label": "Lead", "count": 6, "volume": null, "display": "6 · TBD" },
-      { "label": "Term sheet", "count": 4, "volume": 216750, "display": "4 · $217K+" },
+      { "label": "Lead", "count": 4, "volume": null, "display": "4 · TBD" },
+      { "label": "Term sheet", "count": 2, "volume": null, "display": "2 · TBD" },
       { "label": "Submitted", "count": 3, "volume": 307500, "display": "3 · $308K" },
-      { "label": "Underwriting", "count": 3, "volume": 668500, "display": "3 · $669K+" },
+      { "label": "Underwriting", "count": 2, "volume": null, "display": "2 · $669K" },
       { "label": "Clear to close", "count": 0, "volume": 0, "display": "0" },
       { "label": "Funded", "count": 6, "volume": 4812513, "display": "6 · $4.81M" },
-      { "label": "Fell out", "count": 4, "volume": 1139645, "display": "4 · $1.14M" }
+      { "label": "Fell out", "count": 9, "volume": null, "display": "9 · $1.36M+" }
     ]
   },
   "countdowns": [
