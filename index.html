@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0F1115;overflow:hidden;cursor:none}
+#stage{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0;box-sizing:border-box;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:28px;padding:40px 48px;background:#0F1115}
+#stage.evening{background:#0A0B0E;color:#E8E5DF;padding:48px}
+.card{background:#181B22;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.evening .card{background:#12141A}
+.lbl{font-size:24px;letter-spacing:2px;color:#9AA0AA;text-transform:uppercase}
+.row{display:flex;gap:20px;font-size:30px}
+.row .t{width:200px;white-space:nowrap;color:var(--acc);font-weight:600}
+.between{display:flex;justify-content:space-between;align-items:baseline}
+.sg{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700}
+.dim{color:#9AA0AA}
+.col{display:flex;flex-direction:column;gap:28px}
+.bar{height:16px;border-radius:8px;background:#2A2F3A}
+.bar>div{height:16px;border-radius:8px;background:var(--acc)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+/* ---- EDIT THESE ---- */
+const CFG = {
+  tz: 'America/Chicago',
+  lat: 29.76, lon: -95.37,                 // Houston
+  weight: { start: 303.3, current: 303.3, goal: 222.0 },
+  callsDone: 0, callsGoal: 20,
+  payTarget: '$400K', payBase: '$60K', payEarnedPct: 0,
+  countdowns: [
+    { label: 'FAMU Be Out Day · Feb 25–27', date: '2027-02-25' },
+    { label: 'PTO carryover cap · Dec 31',   date: '2026-12-31' }
+  ],
+  morningStart: 5, workStart: 8, eveningStart: 18
+};
+/* -------------------- */
+
+const stage = document.getElementById('stage');
+const qs = new URLSearchParams(location.search);
+let wx = null;
+
+function fit(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  stage.style.transform = 'scale(' + s + ')';
+  stage.style.left = ((innerWidth - 1920*s)/2) + 'px';
+  stage.style.top  = ((innerHeight - 1080*s)/2) + 'px';
+}
+addEventListener('resize', fit); fit();
+
+function nowParts(){
+  const d = new Date();
+  const f = (o) => new Intl.DateTimeFormat('en-US', { timeZone: CFG.tz, ...o }).format(d);
+  return {
+    d,
+    hour: parseInt(f({ hour:'numeric', hour12:false }), 10) % 24,
+    minute: parseInt(f({ minute:'numeric' }), 10),
+    time: f({ hour:'numeric', minute:'2-digit' }),
+    date: f({ weekday:'long', month:'long', day:'numeric' }),
+    ymd: f({ year:'numeric', month:'2-digit', day:'2-digit' }).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2')
+  };
+}
+function daysUntil(ymd, target){
+  return Math.round((Date.parse(target + 'T00:00:00Z') - Date.parse(ymd + 'T00:00:00Z')) / 86400000);
+}
+function mode(h){
+  const m = qs.get('mode');
+  if (m === 'morning' || m === 'work' || m === 'evening') return m;
+  if (h >= CFG.morningStart && h < CFG.workStart) return 'morning';
+  if (h >= CFG.workStart && h < CFG.eveningStart) return 'work';
+  return 'evening';
+}
+const wxCodes = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
+function wxMain(){ return wx ? Math.round(wx.temp) + '° · ' + (wxCodes[wx.code] || '—') : '—'; }
+function wxSub(){ return wx ? 'High ' + Math.round(wx.hi) + '° / Low ' + Math.round(wx.lo) + '° · Rain ' + wx.rain + '%' : 'Weather loading…'; }
+async function loadWx(){
+  try {
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + CFG.lat + '&longitude=' + CFG.lon +
+      '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+      '&temperature_unit=fahrenheit&timezone=' + encodeURIComponent(CFG.tz) + '&forecast_days=2';
+    const j = await (await fetch(u)).json();
+    wx = { temp: j.current.temperature_2m, code: j.current.weather_code,
+           hi: j.daily.temperature_2m_max[0], lo: j.daily.temperature_2m_min[0],
+           rain: j.daily.precipitation_probability_max[0],
+           hiT: j.daily.temperature_2m_max[1], loT: j.daily.temperature_2m_min[1] };
+    render();
+  } catch (e) { /* keep placeholders */ }
+}
+
+function countdownsCard(n){
+  return '<div class="card" style="gap:10px"><div class="lbl">Countdowns</div>' +
+    CFG.countdowns.map(c => {
+      const d = daysUntil(n.ymd, c.date);
+      return '<div class="between" style="font-size:26px"><span>' + c.label + '</span><span style="color:var(--acc);font-weight:700">' +
+        (d < 0 ? 'done' : d + (d === 1 ? ' day' : ' days')) + '</span></div>';
+    }).join('') + '</div>';
+}
+function weightCard(){
+  const w = CFG.weight;
+  const pct = Math.max(0, Math.min(100, (w.start - w.current) / (w.start - w.goal) * 100));
+  const left = (w.current - w.goal).toFixed(1);
+  return '<div class="card" style="gap:16px"><div class="lbl">Weight goal</div>' +
+    '<div class="between" style="font-size:28px"><span>' + w.start.toFixed(1) + ' lb start</span><span style="color:var(--acc);font-weight:600">' + w.goal.toFixed(1) + ' lb goal</span></div>' +
+    '<div class="bar"><div style="width:' + pct.toFixed(1) + '%"></div></div>' +
+    '<div class="between" style="font-size:26px"><span class="dim">Latest ' + w.current.toFixed(1) + ' lb</span><span class="dim">' + left + ' lb to go</span></div></div>';
+}
+function todayCard(title){
+  return '<div class="card" style="flex:1"><div class="lbl">' + title + '</div>' +
+    '<div class="row"><span class="t">8:00–10:00</span><span>Call block</span></div>' +
+    '<div class="row"><span class="t">10:30</span><span>Field day: drop-ins</span></div>' +
+    '<div class="row dim" style="font-size:26px">Live calendar connects later</div></div>';
+}
+
+function render(){
+  const n = nowParts(), m = mode(n.hour);
+  stage.className = m === 'evening' ? 'evening' : '';
+  stage.style.setProperty('--acc', m === 'evening' ? '#C9A26A' : '#F0B35A');
+  let h = '';
+  if (m === 'work') {
+    const deg = Math.min(360, CFG.callsDone / CFG.callsGoal * 360);
+    h = header('Houston · Work mode', n.date, n.time) +
+    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;flex:1">' +
+      '<div class="col">' + todayCard('Today') +
+        '<div class="card" style="flex:1"><div class="lbl">Call counter</div><div style="display:flex;align-items:center;gap:32px">' +
+        '<div style="width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--acc) ' + deg + 'deg,#2A2F3A ' + deg + 'deg);display:flex;align-items:center;justify-content:center"><div class="sg" style="width:140px;height:140px;border-radius:50%;background:#181B22;display:flex;align-items:center;justify-content:center;font-size:64px">' + CFG.callsDone + '</div></div>' +
+        '<div style="font-size:28px">of ' + CFG.callsGoal + ' in today\'s batch</div></div></div></div>' +
+      '<div class="col"><div class="card" style="flex:1"><div class="lbl">LendingOne pipeline</div>' +
+        ['Lead','Term sheet','Submitted','Underwriting','Clear to close','Funded','Fell out'].map((s,i)=>'<div class="between" style="font-size:30px"><span>' + s + '</span><span style="color:' + (i===5?'#6FCF97':i===6?'#EB8A7A':'#9AA0AA') + '">–</span></div>').join('') + '</div>' +
+        '<div class="card" style="gap:16px"><div class="lbl">12-month pay target</div><div class="between"><span class="sg" style="font-size:56px">' + CFG.payTarget + '</span><span style="font-size:28px" class="dim">base ' + CFG.payBase + '</span></div><div class="bar"><div style="width:' + CFG.payEarnedPct + '%"></div></div></div></div>' +
+      '<div class="col"><div class="card"><div class="lbl">Weather</div><div class="sg" style="font-size:48px">' + wxMain() + '</div><div style="font-size:26px" class="dim">' + wxSub() + '</div></div>' +
+        weightCard() + countdownsCard(n) + '</div>' +
+    '</div>';
+  } else if (m === 'morning') {
+    const mins = (CFG.workStart - n.hour) * 60 - n.minute;
+    h = header('Houston · Morning mode', 'Good morning, Ross', n.time) +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;flex:1">' +
+      '<div class="col"><div class="card" style="gap:16px"><div class="lbl">Weather · Houston</div><div class="sg" style="font-size:72px">' + wxMain() + '</div><div style="font-size:28px" class="dim">' + wxSub() + '</div></div>' + todayCard('Today') + '</div>' +
+      '<div class="col"><div class="card" style="gap:12px"><div class="lbl">Calls start in</div><div class="sg" style="font-size:100px;line-height:1.1;color:var(--acc)">' + Math.floor(mins/60) + 'h ' + (mins%60) + 'm</div><div style="font-size:28px" class="dim">8:00 AM · batch of ' + CFG.callsGoal + '</div></div>' +
+        weightCard() + countdownsCard(n) + '</div>' +
+    '</div>';
+  } else {
+    h = '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;flex:1">' +
+      '<div class="col"><div style="display:flex;flex-direction:column;gap:8px;padding:8px 8px 0"><div class="lbl">Houston · Evening mode</div>' +
+        '<div class="sg" style="font-size:180px;line-height:1;color:var(--acc)">' + n.time.replace(/\s?[AP]M/, '') + '</div><div style="font-size:44px;color:#B8B4AC">' + n.date + '</div></div>' +
+        '<div class="card" style="gap:12px"><div class="lbl">Tonight</div><div class="sg" style="font-size:48px">' + wxMain() + '</div><div style="font-size:26px" class="dim">' + (wx ? 'Low ' + Math.round(wx.lo) + '° · Tomorrow high ' + Math.round(wx.hiT) + '°' : '') + '</div></div>' +
+        weightCard() + '</div>' +
+      '<div class="col">' + todayCard('Tomorrow') + countdownsCard(n) + '</div>' +
+    '</div>';
+  }
+  stage.innerHTML = h;
+}
+function header(small, big, time){
+  return '<div class="between" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><div class="lbl">' + small + '</div>' +
+    '<h1 class="sg" style="margin:0;font-size:64px;line-height:1.05">' + big + '</h1></div>' +
+    '<div class="sg" style="font-size:96px;line-height:1;color:var(--acc)">' + time + '</div></div>';
+}
+render(); loadWx();
+setInterval(render, 15000);
+setInterval(loadWx, 30*60*1000);
+</script>
+</body>
+</html>
