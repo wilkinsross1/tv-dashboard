@@ -9,6 +9,18 @@
     { "label": "Rodeo Round Up · Feb 25–27", "date": "2027-02-25" },
     { "label": "PTO carryover cap · Dec 31", "date": "2026-12-31" }
   ],
+  "priorities": [
+    "Call batch — 20 dials",
+    "Weight plan — stay the course",
+    "Pipeline follow-ups"
+  ],
+  "mediaApps": [
+    { "name": "YouTube", "package": "com.google.android.youtube.tv", "url": "https://www.youtube.com/tv" },
+    { "name": "Paramount+", "package": "com.cbs.ott", "url": "https://www.paramountplus.com" },
+    { "name": "Netflix", "package": "com.netflix.ninja", "url": "https://www.netflix.com" },
+    { "name": "Prime Video", "package": "com.amazon.amazonvideo.livingroom", "url": "https://www.primevideo.com" },
+    { "name": "IPTV", "package": "ar.tvplayer.tv", "url": "" }
+  ],
   "schedule": {
     "2026-12-18": [
       { "time": "6:00–7:00", "title": "Gym — Strength" },
