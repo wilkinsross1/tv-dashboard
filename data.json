@@ -36,13 +36,19 @@
     "Pipeline follow-ups"
   ],
   "mediaApps": [
-    { "name": "YouTube", "package": "com.google.android.youtube.tv", "url": "https://www.youtube.com/tv" },
-    { "name": "Paramount+", "package": "com.cbs.ott", "url": "https://www.paramountplus.com" },
-    { "name": "Netflix", "package": "com.netflix.ninja", "url": "https://www.netflix.com" },
-    { "name": "Prime Video", "package": "com.amazon.amazonvideo.livingroom", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity;end", "url": "https://www.primevideo.com" },
-    { "name": "IPTV", "package": "ar.tvplayer.tv", "url": "" },
-    { "name": "Play Store", "package": "com.android.vending", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity;end", "url": "https://play.google.com/store" },
-    { "name": "Settings", "package": "com.android.tv.settings", "intent": "intent:#Intent;action=android.settings.SETTINGS;end", "url": "" }
+    { "name": "YouTube", "package": "com.google.android.youtube.tv", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity;end", "url": "https://www.youtube.com/tv", "dock": true },
+    { "name": "Netflix", "package": "com.netflix.ninja", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.netflix.ninja/.MainActivity;end", "url": "https://www.netflix.com", "dock": true },
+    { "name": "Prime Video", "package": "com.amazon.amazonvideo.livingroom", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity;end", "url": "https://www.primevideo.com", "dock": true },
+    { "name": "Hulu", "package": "com.hulu.livingroomplus", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.hulu.livingroomplus/.WKFactivity;end", "url": "https://www.hulu.com", "dock": true },
+    { "name": "Disney+", "package": "com.disney.disneyplus", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.disney.disneyplus/com.bamtechmedia.dominguez.main.MainActivity;end", "url": "https://www.disneyplus.com", "dock": true },
+    { "name": "Paramount+", "package": "com.cbs.ott", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.cbs.ott/com.paramount.android.pplus.features.splash.tv.SplashMediatorActivity;end", "url": "https://www.paramountplus.com", "dock": true },
+    { "name": "TiviMate", "package": "ar.tvplayer.tv", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=ar.tvplayer.tv/.ui.MainActivity;end", "url": "", "dock": true },
+    { "name": "Tubi", "package": "com.tubitv", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.tubitv/.activities.MainActivity;end", "url": "https://tubitv.com", "dock": false },
+    { "name": "Jellyfin", "package": "org.jellyfin.androidtv", "url": "", "dock": false },
+    { "name": "Max", "package": "com.wbd.stream", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.wbd.stream/com.wbd.beam.BeamActivity;end", "url": "https://play.max.com", "dock": false },
+    { "name": "STARZ", "package": "com.bydeluxe.d3.android.program.starz", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.bydeluxe.d3.android.program.starz/com.starz.amznfiretv.SplashActivity;end", "url": "https://www.starz.com", "dock": false },
+    { "name": "Play Store", "package": "com.android.vending", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity;end", "url": "https://play.google.com/store", "dock": false },
+    { "name": "Settings", "package": "com.android.tv.settings", "intent": "intent:#Intent;action=android.settings.SETTINGS;end", "url": "", "dock": false }
   ],
   "schedule": {
     "2026-12-18": [

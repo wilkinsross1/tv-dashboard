@@ -27,12 +27,29 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden;cursor:none}
 .dock-lofi .bars i{background:#1c140c}
 .dock{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:12px;height:118px;flex:none;min-width:0;max-width:100%;margin-top:2px}
 .dock-tile{appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:1 1 0;width:auto;max-width:204px;min-width:0;border:0;border-radius:18px;background:#141820;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 8px 12px;cursor:pointer;transform-origin:center bottom;transition:transform .15s ease,box-shadow .15s ease;position:relative}
-.dock-tile .mark{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--tile,#334155);color:#fff;flex:none}
+.dock-tile .mark{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--tile,#334155);color:#fff;flex:none;overflow:hidden}
 .dock-tile .glyph{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.4px;line-height:1}
 .dock-tile .nm{font-size:22px;font-weight:600;letter-spacing:.2px;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dock-tile:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 0 0 9px #f59e0b;z-index:1}
 .dock-lofi{background:#1c140c;color:#fbbf24}
 .dock-lofi .nm{color:#fbbf24}
+.dock-apps .mark{background:#2C3340;color:#F2F0EB}
+.dock-tile .glyph.word{font-size:15px;letter-spacing:-.7px}
+.dock-tile .glyph.compact{font-size:16px;letter-spacing:-.8px}
+.apps-modal{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:56px 64px;background:rgba(6,7,10,.84);box-sizing:border-box}
+.apps-panel{width:min(1320px,100%);max-height:100%;box-sizing:border-box;background:#141820;border:1px solid rgba(255,255,255,.08);border-radius:28px;box-shadow:0 28px 80px rgba(0,0,0,.5);padding:28px 28px 32px;display:flex;flex-direction:column;gap:22px}
+.apps-head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.apps-title{margin:0;font-size:36px;line-height:1;letter-spacing:-.4px}
+.apps-close{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.16);background:#222833;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;font-size:22px;font-weight:650;line-height:1;border-radius:14px;padding:14px 22px;cursor:pointer}
+.apps-close:focus{outline:none;box-shadow:0 0 0 3px #fff,0 0 0 7px #f59e0b}
+.apps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;min-width:0}
+.apps-tile{appearance:none;-webkit-appearance:none;border:0;border-radius:20px;background:#1C212C;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 12px;min-width:0;min-height:168px;cursor:pointer;position:relative}
+.apps-tile .mark{width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;overflow:hidden}
+.apps-tile .glyph{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.4px;line-height:1}
+.apps-tile .glyph.word{font-size:20px;letter-spacing:-.6px}
+.apps-tile .glyph.compact{font-size:22px;letter-spacing:-.7px}
+.apps-tile .nm{font-size:24px;font-weight:600;letter-spacing:.2px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apps-tile .mark svg{width:38px;height:38px}
+.apps-tile:focus,.dock-tile:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 0 0 9px #f59e0b;z-index:1}
 .bars{display:flex;align-items:flex-end;gap:3px;height:22px}
 .bars i{display:block;width:4px;background:#fbbf24;height:40%}
 .bars i:nth-child(2){height:100%}
@@ -81,6 +98,20 @@ html.mobile .dock-tile{flex:1 1 calc((100% - 16px) / 3);width:calc((100% - 16px)
 html.mobile .dock-tile .mark{width:36px;height:36px;border-radius:10px}
 html.mobile .dock-tile .glyph{font-size:16px}
 html.mobile .dock-tile .nm{font-size:12px}
+html.mobile .dock-tile .glyph.word{font-size:11px;letter-spacing:-.5px}
+html.mobile .dock-tile .glyph.compact{font-size:12px;letter-spacing:-.6px}
+html.mobile .apps-modal{position:fixed;inset:0;z-index:60;padding:12px}
+html.mobile .apps-panel{width:100%;max-height:100%;border-radius:18px;padding:14px 12px 16px;gap:12px;overflow:auto}
+html.mobile .apps-title{font-size:22px}
+html.mobile .apps-close{font-size:15px;padding:10px 14px;border-radius:12px}
+html.mobile .apps-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.mobile .apps-tile{min-height:104px;border-radius:14px;gap:6px;padding:10px 6px}
+html.mobile .apps-tile .mark{width:44px;height:44px;border-radius:12px}
+html.mobile .apps-tile .glyph{font-size:16px}
+html.mobile .apps-tile .glyph.word{font-size:12px;letter-spacing:-.4px}
+html.mobile .apps-tile .glyph.compact{font-size:13px;letter-spacing:-.5px}
+html.mobile .apps-tile .nm{font-size:13px}
+html.mobile .apps-tile .mark svg{width:24px;height:24px}
 html.mobile .lofi-text{display:none}
 html.mobile .pill{appearance:none;-webkit-appearance:none;border:1px solid #2A2F3A;background:transparent;color:#9AA0AA;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;padding:7px 12px;border-radius:999px;cursor:pointer;line-height:1}
 html.mobile .pill.on{color:var(--acc);background:#181B22;border-color:#3a3328}
@@ -260,13 +291,19 @@ const CFG = {
     'Pipeline follow-ups'
   ],
   mediaApps: [
-    { name: 'YouTube', package: 'com.google.android.youtube.tv', url: 'https://www.youtube.com/tv' },
-    { name: 'Paramount+', package: 'com.cbs.ott', url: 'https://www.paramountplus.com' },
-    { name: 'Netflix', package: 'com.netflix.ninja', url: 'https://www.netflix.com' },
-    { name: 'Prime Video', package: 'com.amazon.amazonvideo.livingroom', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity;end', url: 'https://www.primevideo.com' },
-    { name: 'IPTV', package: 'ar.tvplayer.tv', url: '' },
-    { name: 'Play Store', package: 'com.android.vending', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity;end', url: 'https://play.google.com/store' },
-    { name: 'Settings', package: 'com.android.tv.settings', intent: 'intent:#Intent;action=android.settings.SETTINGS;end', url: '' }
+    { name: 'YouTube', package: 'com.google.android.youtube.tv', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity;end', url: 'https://www.youtube.com/tv', dock: true },
+    { name: 'Netflix', package: 'com.netflix.ninja', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.netflix.ninja/.MainActivity;end', url: 'https://www.netflix.com', dock: true },
+    { name: 'Prime Video', package: 'com.amazon.amazonvideo.livingroom', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity;end', url: 'https://www.primevideo.com', dock: true },
+    { name: 'Hulu', package: 'com.hulu.livingroomplus', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.hulu.livingroomplus/.WKFactivity;end', url: 'https://www.hulu.com', dock: true },
+    { name: 'Disney+', package: 'com.disney.disneyplus', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.disney.disneyplus/com.bamtechmedia.dominguez.main.MainActivity;end', url: 'https://www.disneyplus.com', dock: true },
+    { name: 'Paramount+', package: 'com.cbs.ott', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.cbs.ott/com.paramount.android.pplus.features.splash.tv.SplashMediatorActivity;end', url: 'https://www.paramountplus.com', dock: true },
+    { name: 'TiviMate', package: 'ar.tvplayer.tv', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=ar.tvplayer.tv/.ui.MainActivity;end', url: '', dock: true },
+    { name: 'Tubi', package: 'com.tubitv', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.tubitv/.activities.MainActivity;end', url: 'https://tubitv.com', dock: false },
+    { name: 'Jellyfin', package: 'org.jellyfin.androidtv', url: '', dock: false },
+    { name: 'Max', package: 'com.wbd.stream', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.wbd.stream/com.wbd.beam.BeamActivity;end', url: 'https://play.max.com', dock: false },
+    { name: 'STARZ', package: 'com.bydeluxe.d3.android.program.starz', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.bydeluxe.d3.android.program.starz/com.starz.amznfiretv.SplashActivity;end', url: 'https://www.starz.com', dock: false },
+    { name: 'Play Store', package: 'com.android.vending', intent: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity;end', url: 'https://play.google.com/store', dock: false },
+    { name: 'Settings', package: 'com.android.tv.settings', intent: 'intent:#Intent;action=android.settings.SETTINGS;end', url: '', dock: false }
   ],
   outreach: {
     updatedAt: '2026-12-18 1:50 PM CT',
@@ -297,6 +334,7 @@ const stage = document.getElementById('stage');
 const qs = new URLSearchParams(location.search);
 let wx = null;
 let mobile = document.documentElement.classList.contains('mobile');
+let appsOpen = false;
 let amb = { on: false, scene: 0, quote: 0, track: 0, savedMode: null, raf: 0, dissolve: null, manual: false };
 let gfx = null;
 let idleTimer = 0;
@@ -327,12 +365,15 @@ function applyData(data){
   }
   if (Array.isArray(data.mediaApps)) {
     CFG.mediaApps = data.mediaApps.filter(function(a){ return a && typeof a === 'object'; }).map(function(a){
-      return {
+      const app = {
         name: String(a.name || 'App'),
         package: typeof a.package === 'string' ? a.package : '',
         url: typeof a.url === 'string' ? a.url : '',
         intent: typeof a.intent === 'string' ? a.intent : ''
       };
+      if (a.dock === false) app.dock = false;
+      else if (a.dock === true) app.dock = true;
+      return app;
     });
   }
   if (data.outreach && typeof data.outreach === 'object') CFG.outreach = readOutreach(data.outreach);
@@ -622,7 +663,7 @@ function renderMobile(n, m){
       '<div class="stack"><div class="card"><div class="lbl">Tonight</div><div class="sg wx-main">' + esc(wxMain()) + '</div><div class="dim sub">' + esc(wx ? 'Low ' + Math.round(wx.lo) + '° · Tomorrow high ' + Math.round(wx.hiT) + '°' : '') + '</div></div>' +
       mobileWeight() + scheduleCard('Tomorrow', addDaysYmd(n.ymd, 1)) + mobileCountdowns(n) + '</div>';
   }
-  stage.innerHTML = pills(m) + dockHtml() + body;
+  stage.innerHTML = pills(m) + dockHtml() + body + appsModalHtml();
 }
 function renderTv(n, m){
   document.documentElement.style.background = '';
@@ -658,14 +699,27 @@ function renderTv(n, m){
       '<div class="col">' + scheduleCard('Tomorrow', addDaysYmd(n.ymd, 1)) + countdownsCard(n) + '</div>' +
     '</div>';
   }
-  stage.innerHTML = h + dockHtml();
+  stage.innerHTML = h + dockHtml() + appsModalHtml();
 }
 function render(){
+  let restore = null;
+  if (appsOpen) {
+    const ae = document.activeElement;
+    if (ae && ae.closest && ae.closest('#apps-modal')) {
+      restore = ae.hasAttribute('data-apps-close') ? 'close' : ae.getAttribute('data-app');
+    }
+  }
   const n = nowParts(), m = mode(n.hour);
   stage.className = m === 'evening' ? 'evening' : '';
   stage.style.setProperty('--acc', m === 'evening' ? '#C9A26A' : '#F0B35A');
   if (mobile) renderMobile(n, m);
   else renderTv(n, m);
+  if (appsOpen && restore != null) {
+    const el = restore === 'close'
+      ? document.querySelector('#apps-modal [data-apps-close]')
+      : document.querySelector('#apps-modal [data-app="' + restore + '"]');
+    if (el) el.focus();
+  }
   if (amb.on) refreshAmbientLive();
 }
 function syncUrl(){
@@ -675,10 +729,14 @@ function syncUrl(){
 document.addEventListener('click', function(e){
   const t = e.target;
   if (!t || !t.closest) return;
+  if (t.closest('[data-apps-close]') || (t.closest('#apps-modal') && !t.closest('.apps-panel'))) { closeApps(); return; }
+  if (t.closest('[data-apps]')) { openApps(); return; }
   if (t.closest('[data-lofi]')) { enterAmbient(); return; }
   const appBtn = t.closest('[data-app]');
   if (appBtn) {
-    launchApp(CFG.mediaApps[parseInt(appBtn.getAttribute('data-app'), 10)]);
+    const app = CFG.mediaApps[parseInt(appBtn.getAttribute('data-app'), 10)];
+    if (appsOpen) closeApps();
+    launchApp(app);
     return;
   }
   const btn = t.closest('.pill');
@@ -703,6 +761,12 @@ function appLook(app){
   if (n.indexOf('paramount') >= 0 || n.indexOf('cbs.ott') >= 0) return { bg:'#0064FF', mark:'p' };
   if (n.indexOf('netflix') >= 0) return { bg:'#E50914', mark:'n' };
   if (n.indexOf('prime') >= 0 || n.indexOf('amazonvideo') >= 0) return { bg:'#1399C6', mark:'pv' };
+  if (n.indexOf('hulu') >= 0) return { bg:'#1CE783', fg:'#06281A', mark:'hulu' };
+  if (n.indexOf('disney') >= 0) return { bg:'#113CCF', mark:'dplus' };
+  if (n.indexOf('tubi') >= 0) return { bg:'#FA382F', mark:'tubi' };
+  if (n.indexOf('jellyfin') >= 0) return { bg:'linear-gradient(145deg,#6D28D9 0%,#00A4DC 100%)', mark:'jf' };
+  if (n.indexOf('wbd.stream') >= 0 || n.indexOf('hbo') >= 0 || /(^|\s)max(\s|$)/.test(n)) return { bg:'#002BE7', mark:'max' };
+  if (n.indexOf('starz') >= 0) return { bg:'#111827', mark:'stz', border:'1px solid rgba(255,255,255,.28)' };
   if (n.indexOf('play store') >= 0 || n.indexOf('vending') >= 0) return { bg:'#FFFFFF', mark:'store' };
   if (n.indexOf('settings') >= 0) return { bg:'#4E5968', mark:'gear' };
   if (n.indexOf('iptv') >= 0 || n.indexOf('tvplayer') >= 0 || n.indexOf('tivi') >= 0) return { bg:'#6D28D9', mark:'tv' };
@@ -713,17 +777,112 @@ function markHtml(kind, name){
   if (kind === 'p') return '<span class="glyph">P+</span>';
   if (kind === 'n') return '<span class="glyph">N</span>';
   if (kind === 'tv') return '<span class="glyph">TV</span>';
+  if (kind === 'hulu') return '<span class="glyph word">hulu</span>';
+  if (kind === 'dplus') return '<span class="glyph">D+</span>';
+  if (kind === 'tubi') return '<span class="glyph word">tubi</span>';
+  if (kind === 'jf') return '<span class="glyph">JF</span>';
+  if (kind === 'max') return '<span class="glyph compact">MAX</span>';
+  if (kind === 'stz') return '<span class="glyph compact">STZ</span>';
+  if (kind === 'grid') return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="1.6" fill="currentColor"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="1.6" fill="currentColor"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="1.6" fill="currentColor"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="1.6" fill="currentColor"/></svg>';
   if (kind === 'store') return '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#FBBC04" d="M4.2 6.15 6.55 3.35v17.3L4.2 17.85z"/><path fill="#4285F4" d="M6.55 3.35 19.7 12 6.55 12.05z"/><path fill="#34A853" d="M6.55 12.05 19.7 12 6.55 20.65z"/><path fill="#EA4335" d="M13.35 8.45 19.7 12 13.35 15.55z"/></svg>';
   if (kind === 'gear') return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z"/></svg>';
   return '<span class="glyph">' + esc(String(name || '?').slice(0, 2).toUpperCase()) + '</span>';
 }
+function markAttrs(look){
+  let style = 'background:' + look.bg;
+  if (look.fg) style += ';color:' + look.fg;
+  if (look.border) style += ';border:' + look.border + ';box-sizing:border-box';
+  return ' style="' + style + '"';
+}
+function appTileHtml(app, i, cls){
+  const look = appLook(app);
+  return '<button type="button" class="' + cls + '" tabindex="0" data-app="' + i + '" aria-label="Launch ' + esc(app.name) + '"><span class="mark"' + markAttrs(look) + '>' + markHtml(look.mark, app.name) + '</span><span class="nm">' + esc(app.name) + '</span></button>';
+}
 function dockHtml(){
   const apps = (CFG.mediaApps || []).map(function(app, i){
-    const look = appLook(app);
-    return '<button type="button" class="dock-tile" tabindex="0" data-app="' + i + '" style="--tile:' + look.bg + '" aria-label="Launch ' + esc(app.name) + '"><span class="mark">' + markHtml(look.mark, app.name) + '</span><span class="nm">' + esc(app.name) + '</span></button>';
+    if (app.dock === false) return '';
+    return appTileHtml(app, i, 'dock-tile');
   }).join('');
   return '<div class="dock" role="toolbar" aria-label="Media apps">' + apps +
+    '<button type="button" class="dock-tile dock-apps" tabindex="0" data-apps="1" aria-haspopup="dialog" aria-expanded="' + (appsOpen ? 'true' : 'false') + '" aria-label="All apps"><span class="mark">' + markHtml('grid') + '</span><span class="nm">Apps</span></button>' +
     '<button type="button" class="dock-tile dock-lofi" tabindex="0" data-lofi="1" aria-label="Start Ambient Lofi"><span class="mark"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="nm">Lofi</span></button></div>';
+}
+function appsModalHtml(){
+  if (!appsOpen) return '';
+  const tiles = (CFG.mediaApps || []).map(function(app, i){
+    return appTileHtml(app, i, 'apps-tile');
+  }).join('');
+  return '<div id="apps-modal" class="apps-modal" role="dialog" aria-modal="true" aria-label="All apps"><div class="apps-panel"><div class="apps-head"><h2 class="apps-title sg">All apps</h2><button type="button" class="apps-close" data-apps-close="1">Close</button></div><div class="apps-grid">' + tiles + '</div></div></div>';
+}
+function focusAppsTile(){
+  const go = function(){
+    if (!appsOpen) return;
+    const first = document.querySelector('#apps-modal .apps-tile');
+    if (first) first.focus();
+  };
+  go();
+  setTimeout(go, 0);
+}
+function focusAppsButton(){
+  const go = function(){
+    if (appsOpen) return;
+    const btn = document.querySelector('.dock-apps');
+    if (btn) btn.focus();
+  };
+  go();
+  setTimeout(go, 0);
+}
+function openApps(){
+  if (appsOpen) return;
+  appsOpen = true;
+  render();
+  focusAppsTile();
+}
+function closeApps(){
+  if (!appsOpen) return;
+  appsOpen = false;
+  render();
+  focusAppsButton();
+}
+function appsGridCols(){ return mobile ? 3 : 4; }
+function nudgeApps(e){
+  let dir = 0, vert = false;
+  if (e.key === 'ArrowLeft' || e.keyCode === 21) dir = -1;
+  else if (e.key === 'ArrowRight' || e.keyCode === 22) dir = 1;
+  else if (e.key === 'ArrowUp' || e.keyCode === 19) { dir = -1; vert = true; }
+  else if (e.key === 'ArrowDown' || e.keyCode === 20) { dir = 1; vert = true; }
+  if (!dir) return;
+  const tiles = Array.prototype.slice.call(document.querySelectorAll('#apps-modal .apps-tile'));
+  const closeBtn = document.querySelector('#apps-modal [data-apps-close]');
+  if (!tiles.length) return;
+  const ae = document.activeElement;
+  e.preventDefault();
+  if (closeBtn && ae === closeBtn) {
+    if (vert && dir > 0) tiles[0].focus();
+    return;
+  }
+  const i = tiles.indexOf(ae);
+  if (i < 0) { tiles[0].focus(); return; }
+  const cols = appsGridCols();
+  if (vert) {
+    if (dir < 0 && i < cols) { if (closeBtn) closeBtn.focus(); return; }
+    const j = i + dir * cols;
+    if (j >= 0 && j < tiles.length) tiles[j].focus();
+    return;
+  }
+  const j = i + dir;
+  if (j >= 0 && j < tiles.length) tiles[j].focus();
+}
+function trapAppsTab(e){
+  const nodes = Array.prototype.slice.call(document.querySelectorAll('#apps-modal button'));
+  if (!nodes.length) return;
+  const i = nodes.indexOf(document.activeElement);
+  let n = e.shiftKey ? i - 1 : i + 1;
+  if (i < 0) n = e.shiftKey ? nodes.length - 1 : 0;
+  else if (n < 0) n = nodes.length - 1;
+  else if (n >= nodes.length) n = 0;
+  nodes[n].focus();
+  e.preventDefault();
 }
 function launchApp(app){
   if (!app) return;
@@ -1403,6 +1562,7 @@ function urlWantsAmbient(){
 }
 function enterAmbient(){
   if (amb.on) return;
+  if (appsOpen) appsOpen = false;
   amb.savedMode = qs.get('mode');
   amb.manual = !!qs.get('scene');
   amb.on = true;
@@ -1676,6 +1836,24 @@ function onKey(e){
     return;
   }
   resetIdle();
+  if (appsOpen) {
+    if (isBackKey(e)) { e.preventDefault(); closeApps(); return; }
+    if (e.key === 'Tab') { trapAppsTab(e); return; }
+    if (isOkKey(e)) {
+      if (e.repeat) { e.preventDefault(); return; }
+      const ae = document.activeElement;
+      if (ae && ae.closest && ae.closest('#apps-modal')) { e.preventDefault(); ae.click(); }
+      return;
+    }
+    nudgeApps(e);
+    return;
+  }
+  if (isOkKey(e)) {
+    if (e.repeat) { e.preventDefault(); return; }
+    const ae = document.activeElement;
+    if (ae && ae.classList && ae.classList.contains('dock-tile')) { e.preventDefault(); ae.click(); }
+    return;
+  }
   nudgeDock(e);
 }
 ['mousemove','click','touchstart','pointerdown'].forEach(function(ev){
