@@ -25,8 +25,8 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden;cursor:none}
 .lofi-text:focus{outline:none;color:#f59e0b;border-radius:8px;box-shadow:0 0 0 2px #fff,0 0 0 5px #f59e0b}
 .dock-lofi .mark{background:#f59e0b}
 .dock-lofi .bars i{background:#1c140c}
-.dock{display:flex;justify-content:center;align-items:stretch;gap:16px;height:118px;flex:none;min-width:0;max-width:100%;margin-top:2px}
-.dock-tile{appearance:none;-webkit-appearance:none;flex:0 1 200px;width:200px;max-width:200px;border:0;border-radius:18px;background:#141820;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 8px 12px;cursor:pointer;transform-origin:center bottom;transition:transform .15s ease,box-shadow .15s ease;position:relative}
+.dock{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:12px;height:118px;flex:none;min-width:0;max-width:100%;margin-top:2px}
+.dock-tile{appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:1 1 0;width:auto;max-width:204px;min-width:0;border:0;border-radius:18px;background:#141820;color:#F2F0EB;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 8px 12px;cursor:pointer;transform-origin:center bottom;transition:transform .15s ease,box-shadow .15s ease;position:relative}
 .dock-tile .mark{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--tile,#334155);color:#fff;flex:none}
 .dock-tile .glyph{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.4px;line-height:1}
 .dock-tile .nm{font-size:22px;font-weight:600;letter-spacing:.2px;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -76,9 +76,8 @@ html.mobile #stage.evening{padding:18px 16px 36px;background:#0A0B0E}
 html.mobile #stage,html.mobile #stage *{box-sizing:border-box}
 html.mobile .pills{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:2;padding:2px 0 10px;background:inherit}
 html.mobile .pill.lofi{color:#f59e0b;border-color:#6a4a28}
-html.mobile .dock{height:auto;justify-content:flex-start;gap:8px;overflow-x:auto;overflow-y:hidden;padding:6px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-html.mobile .dock::-webkit-scrollbar{display:none}
-html.mobile .dock-tile{flex:0 0 108px;width:108px;max-width:108px;height:88px;scroll-snap-align:start;border-radius:14px;gap:6px;padding:8px 6px}
+html.mobile .dock{height:auto;justify-content:center;flex-wrap:wrap;gap:8px;overflow:visible;padding:2px 0 8px}
+html.mobile .dock-tile{flex:1 1 calc((100% - 16px) / 3);width:calc((100% - 16px) / 3);max-width:calc((100% - 16px) / 3);min-width:0;height:88px;border-radius:14px;gap:6px;padding:8px 6px}
 html.mobile .dock-tile .mark{width:36px;height:36px;border-radius:10px}
 html.mobile .dock-tile .glyph{font-size:16px}
 html.mobile .dock-tile .nm{font-size:12px}
@@ -265,7 +264,9 @@ const CFG = {
     { name: 'Paramount+', package: 'com.cbs.ott', url: 'https://www.paramountplus.com' },
     { name: 'Netflix', package: 'com.netflix.ninja', url: 'https://www.netflix.com' },
     { name: 'Prime Video', package: 'com.amazon.amazonvideo.livingroom', url: 'https://www.primevideo.com' },
-    { name: 'IPTV', package: 'ar.tvplayer.tv', url: '' }
+    { name: 'IPTV', package: 'ar.tvplayer.tv', url: '' },
+    { name: 'Play Store', package: 'com.android.vending', url: 'https://play.google.com/store' },
+    { name: 'Settings', package: 'com.android.tv.settings', intent: 'intent:#Intent;action=android.settings.SETTINGS;end', url: '' }
   ],
   outreach: {
     updatedAt: '2026-12-18 1:50 PM CT',
@@ -329,7 +330,8 @@ function applyData(data){
       return {
         name: String(a.name || 'App'),
         package: typeof a.package === 'string' ? a.package : '',
-        url: typeof a.url === 'string' ? a.url : ''
+        url: typeof a.url === 'string' ? a.url : '',
+        intent: typeof a.intent === 'string' ? a.intent : ''
       };
     });
   }
@@ -701,6 +703,8 @@ function appLook(app){
   if (n.indexOf('paramount') >= 0 || n.indexOf('cbs.ott') >= 0) return { bg:'#0064FF', mark:'p' };
   if (n.indexOf('netflix') >= 0) return { bg:'#E50914', mark:'n' };
   if (n.indexOf('prime') >= 0 || n.indexOf('amazonvideo') >= 0) return { bg:'#1399C6', mark:'pv' };
+  if (n.indexOf('play store') >= 0 || n.indexOf('vending') >= 0) return { bg:'#FFFFFF', mark:'store' };
+  if (n.indexOf('settings') >= 0) return { bg:'#4E5968', mark:'gear' };
   if (n.indexOf('iptv') >= 0 || n.indexOf('tvplayer') >= 0 || n.indexOf('tivi') >= 0) return { bg:'#6D28D9', mark:'tv' };
   return { bg:'#334155', mark:'gen' };
 }
@@ -709,6 +713,8 @@ function markHtml(kind, name){
   if (kind === 'p') return '<span class="glyph">P+</span>';
   if (kind === 'n') return '<span class="glyph">N</span>';
   if (kind === 'tv') return '<span class="glyph">TV</span>';
+  if (kind === 'store') return '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#FBBC04" d="M4.2 6.15 6.55 3.35v17.3L4.2 17.85z"/><path fill="#4285F4" d="M6.55 3.35 19.7 12 6.55 12.05z"/><path fill="#34A853" d="M6.55 12.05 19.7 12 6.55 20.65z"/><path fill="#EA4335" d="M13.35 8.45 19.7 12 13.35 15.55z"/></svg>';
+  if (kind === 'gear') return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z"/></svg>';
   return '<span class="glyph">' + esc(String(name || '?').slice(0, 2).toUpperCase()) + '</span>';
 }
 function dockHtml(){
@@ -721,9 +727,13 @@ function dockHtml(){
 }
 function launchApp(app){
   if (!app) return;
-  const fully = window.fully;
-  if (fully && typeof fully.startApplication === 'function' && app.package) {
-    try { fully.startApplication(app.package); return; } catch (e) {}
+  if (window.fully && typeof window.fully.startApplication === 'function' && app.package) {
+    try { window.fully.startApplication(app.package); } catch (e) {}
+    return;
+  }
+  if (/Android/i.test(navigator.userAgent)) {
+    if (app.intent) { window.location.href = app.intent; return; }
+    if (app.package) { window.location.href = 'intent:#Intent;package=' + encodeURIComponent(app.package) + ';end'; return; }
   }
   if (app.url) { window.open(app.url, '_blank', 'noopener,noreferrer'); return; }
   showToast((app.name || 'This app') + ' opens from the TV app. Add a web link in data.json to launch it here.');
