@@ -40,7 +40,9 @@
     { "name": "Paramount+", "package": "com.cbs.ott", "url": "https://www.paramountplus.com" },
     { "name": "Netflix", "package": "com.netflix.ninja", "url": "https://www.netflix.com" },
     { "name": "Prime Video", "package": "com.amazon.amazonvideo.livingroom", "url": "https://www.primevideo.com" },
-    { "name": "IPTV", "package": "ar.tvplayer.tv", "url": "" }
+    { "name": "IPTV", "package": "ar.tvplayer.tv", "url": "" },
+    { "name": "Play Store", "package": "com.android.vending", "url": "https://play.google.com/store" },
+    { "name": "Settings", "package": "com.android.tv.settings", "intent": "intent:#Intent;action=android.settings.SETTINGS;end", "url": "" }
   ],
   "schedule": {
     "2026-12-18": [
