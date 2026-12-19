@@ -39,9 +39,9 @@
     { "name": "YouTube", "package": "com.google.android.youtube.tv", "url": "https://www.youtube.com/tv" },
     { "name": "Paramount+", "package": "com.cbs.ott", "url": "https://www.paramountplus.com" },
     { "name": "Netflix", "package": "com.netflix.ninja", "url": "https://www.netflix.com" },
-    { "name": "Prime Video", "package": "com.amazon.amazonvideo.livingroom", "url": "https://www.primevideo.com" },
+    { "name": "Prime Video", "package": "com.amazon.amazonvideo.livingroom", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity;end", "url": "https://www.primevideo.com" },
     { "name": "IPTV", "package": "ar.tvplayer.tv", "url": "" },
-    { "name": "Play Store", "package": "com.android.vending", "url": "https://play.google.com/store" },
+    { "name": "Play Store", "package": "com.android.vending", "intent": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;component=com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity;end", "url": "https://play.google.com/store" },
     { "name": "Settings", "package": "com.android.tv.settings", "intent": "intent:#Intent;action=android.settings.SETTINGS;end", "url": "" }
   ],
   "schedule": {
